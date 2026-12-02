@@ -114,7 +114,9 @@
   "advisory_sources": {
     "github_repositories": [
       "mlflow/mlflow",
-      "BerriAI/litellm"
+      "BerriAI/litellm",
+      "InternLM/lmdeploy",
+      "vllm-project/vllm"
     ],
     "opc_foundation_csaf": true
   },

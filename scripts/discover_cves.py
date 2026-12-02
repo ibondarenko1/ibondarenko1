@@ -9,11 +9,18 @@ import time
 import urllib.error
 import urllib.request
 import zipfile
+from concurrent.futures import ThreadPoolExecutor
+
+from profile_store import read, write
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MANIFEST = os.path.join(ROOT, "data", "profile_badges.json")
 RELEASES = "https://api.github.com/repos/CVEProject/cvelistV5/releases"
 IDENTITY = re.compile(r"^Ievgen(?:\s+\(Jack\))?\s+Bondarenko$", re.I)
+CISA_CREDIT = re.compile(
+    r"^Ievgen(?:\s+\(Jack\))?\s+Bondarenko reported (?:this vulnerability|these vulnerabilities) to CISA\.$",
+    re.I,
+)
 CVE = re.compile(r"^CVE-(\d{4})-(\d{4,})$")
 DELTA_MEMBER = re.compile(r"^deltaCves/(CVE-\d{4}-\d{4,})\.json$")
 DELTA_ASSET = re.compile(
@@ -49,25 +56,35 @@ def get(url, accept="application/vnd.github+json", attempts=5,
             delay = float(retry_after) if retry_after.isdigit() else min(2 ** attempt, 30)
             print("HTTP", error.code, "from", url, "- retrying in", delay, "seconds")
             time.sleep(delay)
+        except (urllib.error.URLError, TimeoutError):
+            if attempt + 1 == attempts:
+                raise
+            time.sleep(min(2 ** attempt, 30))
     raise AssertionError("unreachable")
 
 
-def credited(record):
+def credit_role(record):
     meta = record.get("cveMetadata", {})
     if meta.get("state") != "PUBLISHED":
-        return False
+        return None
     containers = record.get("containers", {})
-    # Only structured direct finder credits, not free-text name mentions.
-    credits = containers.get("cna", {}).get("credits", [])
-    for credit in credits:
-        if credit.get("type", "").lower() == "finder" and IDENTITY.fullmatch(
-            credit.get("value", "").strip()
-        ):
-            return True
-    return False
+    # Only structured finder/reporter credits. The CISA sentence is a known
+    # structured credit format, not an arbitrary mention in a description.
+    for container in [containers.get("cna", {}), *containers.get("adp", [])]:
+        for credit in container.get("credits", []):
+            name = credit.get("value", "").strip()
+            role = credit.get("type", "").lower()
+            if role in {"finder", "reporter"} and (
+                    IDENTITY.fullmatch(name) or CISA_CREDIT.fullmatch(name)):
+                return role
+    return None
 
 
-def latest_delta_assets(releases, start_date, end_date):
+def credited(record):
+    return credit_role(record) is not None
+
+
+def latest_delta_assets(releases, start_date, end_date, optional_end=False):
     """Select the newest cumulative delta asset for each UTC calendar day."""
     selected = {}
     for release in releases:
@@ -93,6 +110,8 @@ def latest_delta_assets(releases, start_date, end_date):
         for offset in range((end_date - start_date).days + 1)
     }
     missing = sorted(expected - set(selected))
+    if optional_end:
+        missing = [day for day in missing if day != end_date]
     if missing:
         raise RuntimeError(
             "No CVE delta release found for: " + ", ".join(day.isoformat() for day in missing)
@@ -100,8 +119,19 @@ def latest_delta_assets(releases, start_date, end_date):
     return [selected[day][1] for day in sorted(selected)]
 
 
-def discover_delta_assets(now):
-    start_date = (now - dt.timedelta(days=LOOKBACK_DAYS)).date()
+def discovery_start(config, now):
+    start = (now - dt.timedelta(days=LOOKBACK_DAYS)).date()
+    cursor = config.get("discovery", {}).get("cve_list", {}).get("completed_through")
+    if cursor:
+        completed = dt.date.fromisoformat(cursor)
+        if completed >= now.date():
+            raise ValueError("CVE discovery cursor is in the future")
+        start = min(start, completed - dt.timedelta(days=1))
+    return start
+
+
+def discover_delta_assets(now, start_date=None):
+    start_date = start_date or (now - dt.timedelta(days=LOOKBACK_DAYS)).date()
     end_date = now.date()
     releases = []
     page = 1
@@ -120,9 +150,9 @@ def discover_delta_assets(now):
         if oldest < start_date:
             break
         page += 1
-        if page > 3:
-            raise RuntimeError("CVE release pagination exceeded the expected lookback window")
-    return latest_delta_assets(releases, start_date, end_date)
+        if page > 1000:
+            raise RuntimeError("CVE release history is too large; cursor was not advanced")
+    return latest_delta_assets(releases, start_date, end_date, optional_end=True)
 
 
 def archive_records(payload):
@@ -142,15 +172,53 @@ def inspect_record(cve_id, payload):
     if record.get("cveMetadata", {}).get("cveId") != cve_id:
         raise ValueError("Record ID mismatch for " + cve_id)
     if credited(record):
-        return {"id": cve_id, "source": "https://www.cve.org/CVERecord?id=" + cve_id}
+        return {"id": cve_id, "source": "https://www.cve.org/CVERecord?id=" + cve_id,
+                "credit": credit_role(record)}
     return None
+
+
+def cve_record(cve_id):
+    year, number = CVE.fullmatch(cve_id).groups()
+    url = ("https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/"
+           + year + "/" + number[:-3] + "xxx/" + cve_id + ".json")
+    record = json.loads(get(url, authenticated=False))
+    metadata = record.get("cveMetadata", {})
+    if metadata.get("cveId") != cve_id:
+        raise ValueError("Record ID mismatch for " + cve_id)
+    if metadata.get("state") not in {"PUBLISHED", "REJECTED"}:
+        raise ValueError("Unexpected publication state for " + cve_id)
+    return record
+
+
+def reconcile_publication(entries):
+    """Recheck existing IDs, including vendor-credited CVEs without CNA credits."""
+    ids = [entry["id"] for entry in entries]
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        records = list(pool.map(cve_record, ids))
+    published = {record["cveMetadata"]["cveId"] for record in records
+                 if record["cveMetadata"]["state"] == "PUBLISHED"}
+    return [entry for entry in entries if entry["id"] in published]
+
+
+def completed_through(assets, start, today):
+    complete = {dt.date.fromisoformat(asset["name"][:10]) for asset in assets
+                if asset["name"].endswith("_at_end_of_day.zip")}
+    yesterday = today - dt.timedelta(days=1)
+    required = {start + dt.timedelta(days=offset)
+                for offset in range((yesterday - start).days + 1)}
+    missing = sorted(required - complete)
+    if missing:
+        raise RuntimeError("Incomplete past CVE days; cursor was not advanced: "
+                           + ", ".join(day.isoformat() for day in missing))
+    return yesterday
 
 
 def main():
     now = dt.datetime.now(dt.timezone.utc)
-    assets = discover_delta_assets(now)
-    with open(MANIFEST, encoding="utf-8") as stream:
-        data = json.load(stream)
+    data = read(MANIFEST)
+    start = discovery_start(data, now)
+    assets = discover_delta_assets(now, start)
+    completed = completed_through(assets, start, now.date())
     entries = data["published_cves"]["entries"]
     existing = {entry["id"] for entry in entries}
 
@@ -165,10 +233,8 @@ def main():
         for cve_id, record in archive_records(payload):
             if not CVE.fullmatch(cve_id):
                 raise ValueError("Invalid CVE ID in delta archive: " + cve_id)
-            if cve_id in existing:
-                continue
             seen.add(cve_id)
-            if b"Ievgen" in record or b"Bondarenko" in record:
+            if b"ievgen" in record.lower() or b"bondarenko" in record.lower():
                 possible[cve_id] = record
             else:
                 possible.pop(cve_id, None)
@@ -177,14 +243,20 @@ def main():
     discovered = []
     for cve_id, payload in possible.items():
         entry = inspect_record(cve_id, payload)
-        if entry is not None:
+        if entry is not None and cve_id not in existing:
             discovered.append(entry)
-    if discovered:
-        entries.extend(sorted(discovered, key=lambda item: item["id"]))
-        entries.sort(key=lambda item: item["id"])
-        with open(MANIFEST, "w", encoding="utf-8", newline="\n") as stream:
-            json.dump(data, stream, indent=2, ensure_ascii=False)
-            stream.write("\n")
+    entries.extend(discovered)
+    entries = reconcile_publication(entries)
+    entries.sort(key=lambda item: item["id"])
+    data["published_cves"]["entries"] = entries
+    data["published_cves"]["verified_at"] = now.date().isoformat()
+    # Advance only across complete end-of-day archives. A missing archive for
+    # the current UTC day is normal; older gaps still fail the collection.
+    data.setdefault("discovery", {})["cve_list"] = {
+        "completed_through": completed.isoformat(),
+        "scanned_from": start.isoformat(),
+    }
+    write(MANIFEST, data)
     print("Added", len(discovered), "new CVEs; total", len(entries))
 
 

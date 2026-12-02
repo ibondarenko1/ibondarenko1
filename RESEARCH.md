@@ -81,3 +81,22 @@ Researcher credit in 2 published CISA ICS advisories.
 | [gvisor/gvisor#12925](https://github.com/gvisor/gvisor/pull/12925) | tun: add empty data check before AsSlice()\[0\] in TUN Write() | 2026-04-15 |
 | [gvisor/gvisor#12927](https://github.com/gvisor/gvisor/pull/12927) | systrap: fix TOCTOU on ThreadID in NotifyInterrupt | 2026-04-13 |
 <!-- PR_LIST:END -->
+
+<!-- UPDATE_STATUS:START -->
+## Automatic updates
+
+Counts refresh daily from public sources. CVEs require a published record and researcher credit. Merged PRs are checked against their public repository and merge timestamp. CISA advisories require explicit researcher acknowledgment.
+
+| Source | Last successful check (UTC) | Latest attempt |
+| --- | --- | --- |
+| Public merged pull requests | Not yet checked | Not checked |
+| CISA ICS advisories | Not yet checked | Not checked |
+| CVE List credits and publication state | Not yet checked | Not checked |
+| Repository advisories and OPC Foundation | Not yet checked | Not checked |
+| Global GitHub advisories | Not yet checked | Not checked |
+| Teltonika Security Centre | Not yet checked | Not checked |
+
+[Workflow runs](https://github.com/ibondarenko1/ibondarenko1/actions/workflows/update-readme.yml) · [Source registry](data/profile_badges.json). Source failures retain the last verified data and make the workflow fail visibly.
+
+CVE List and global GitHub discovery resume from their last successful checkpoint with an overlap. CISA and Teltonika scan their complete public catalogs. The existing reviewed registry provides the baseline. Publication delays and missing public credits can delay new entries. Product summaries are editorial.
+<!-- UPDATE_STATUS:END -->

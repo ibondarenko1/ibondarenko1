@@ -4,39 +4,57 @@ on:
   schedule:
     - cron: "17 6 * * *"
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "scripts/**"
+      - "tests/**"
+      - "data/profile_badges.json"
+      - ".github/workflows/update-readme.yml"
 
 permissions:
   contents: write
 
+concurrency:
+  group: research-profile-update
+  cancel-in-progress: false
+
 jobs:
   update:
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     steps:
       - name: Checkout
         uses: actions/checkout@v6
 
-      - name: Test CVE discovery
+      - name: Test public-source collection
         run: python3 -m unittest discover -s tests -p 'test_*.py'
 
-      - name: Discover published CVE finder credits
+      - name: Refresh independent public sources
+        id: refresh
+        continue-on-error: true
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: python3 scripts/discover_cves.py
+          PYTHONUNBUFFERED: "1"
+        run: python3 scripts/refresh_profile.py
 
-      - name: Discover public vendor advisory credits
-        run: python3 scripts/discover_advisories.py
-
-      - name: Regenerate profile evidence and research record
+      - name: Validate and regenerate public records
         run: python3 scripts/update_readme.py
 
-      - name: Commit and push if changed
+      - name: Commit successful updates and source status
         run: |
           if [ -n "$(git status --porcelain README.md RESEARCH.md data/profile_badges.json)" ]; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git add README.md RESEARCH.md data/profile_badges.json
-            git commit -m "chore: refresh profile evidence and research record"
+            git commit -m "chore: refresh profile evidence and source status"
             git push
           else
             echo "Profile and research record already current."
           fi
+
+      - name: Report collection failures
+        if: steps.refresh.outcome == 'failure'
+        run: |
+          echo "At least one public source failed. Successful updates were retained; see source status and logs."
+          exit 1

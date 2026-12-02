@@ -38,7 +38,7 @@ class UpdateReadmeTests(unittest.TestCase):
                 expected = " · ".join(
                     f"**[{count} {label}](RESEARCH.md#{target})**"
                     for count, label, target in zip(counts, labels, targets))
-                self.assertEqual(block, expected)
+                self.assertEqual(block.split("\n", 1)[0], expected)
                 self.assertNotIn("verified", block.lower())
         original = update_readme.build_profile_evidence(config)
         config["published_advisories"]["entries"] = []
@@ -92,6 +92,16 @@ class UpdateReadmeTests(unittest.TestCase):
                 update_readme.main()
                 self.assertEqual(readme.read_text(encoding="utf-8"), generated_readme)
                 self.assertEqual(research.read_text(encoding="utf-8"), generated_research)
+
+    def test_failed_source_exposes_last_success_without_claiming_current_data(self):
+        config = update_readme.profile_badges()
+        config["collection_status"] = {
+            "merged_prs": {"status": "ok", "last_success": "2026-12-02T12:00:00Z"},
+            "cisa_ics": {"status": "error", "last_success": "2026-11-20T01:00:00Z",
+                         "last_attempt": "2026-12-02T12:00:00Z"}}
+        block = update_readme.build_collection_status(config)
+        self.assertIn("CISA ICS advisories | 2026-11-20T01:00:00Z | Failed; previous data retained", block)
+        self.assertIn("some sources need attention", update_readme.build_profile_evidence(config))
 
     def test_invalid_markers_fail_before_any_document_write(self):
         config = update_readme.profile_badges()

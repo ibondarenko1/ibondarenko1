@@ -176,11 +176,54 @@ def build_profile_evidence(config=None):
     cve_count = len(config["published_cves"]["entries"])
     prs = merged_prs(config)
     cisa_count = len(cisa_advisories(config))
-    return (
+    counts = (
         f"**[{cve_count} published CVEs](RESEARCH.md#published-cves)** · "
         f"**[{prs['count']} merged pull requests](RESEARCH.md#merged-pull-requests)** · "
         f"**[{cisa_count} published CISA ICS advisories](RESEARCH.md#cisa-ics-advisories)**"
     )
+    states = config.get("collection_status", {})
+    if not states:
+        return counts
+    latest = max((state.get("last_success", "") for state in states.values()), default="")[:10]
+    label = "Updated " + latest if latest else "Update pending"
+    if any(state.get("status") != "ok" for state in states.values()):
+        label += "; some sources need attention"
+    return counts + "\n\n[" + label + "](RESEARCH.md#automatic-updates)."
+
+
+def build_collection_status(config=None):
+    """Show source freshness separately from counts and editorial summaries."""
+    config = config or profile_badges()
+    sources = (
+        ("merged_prs", "Public merged pull requests"),
+        ("cisa_ics", "CISA ICS advisories"),
+        ("cve_list", "CVE List credits and publication state"),
+        ("vendor_advisories", "Repository advisories and OPC Foundation"),
+        ("global_advisories", "Global GitHub advisories"),
+        ("teltonika", "Teltonika Security Centre"),
+    )
+    rows = ["## Automatic updates", "",
+            "Counts refresh daily from public sources. CVEs require a published record and "
+            "researcher credit. Merged PRs are checked against their public repository and "
+            "merge timestamp. CISA advisories require explicit researcher acknowledgment.", "",
+            "| Source | Last successful check (UTC) | Latest attempt |",
+            "| --- | --- | --- |"]
+    for name, label in sources:
+        state = config.get("collection_status", {}).get(name, {})
+        stamp = state.get("last_success", "")
+        if stamp:
+            datetime.strptime(stamp, "%Y-%m-%dT%H:%M:%SZ")
+        status = {"ok": "Successful", "error": "Failed; previous data retained"}.get(
+            state.get("status"), "Not checked")
+        rows.append("| " + label + " | " + (stamp or "Not yet checked") + " | " + status + " |")
+    rows.extend(["", "[Workflow runs](https://github.com/ibondarenko1/ibondarenko1/actions/workflows/update-readme.yml) "
+                 "· [Source registry](data/profile_badges.json). Source failures retain the last "
+                 "verified data and make the workflow fail visibly.", "",
+                 "CVE List and global GitHub discovery resume from their last successful checkpoint "
+                 "with an overlap. CISA and Teltonika scan their complete public catalogs. "
+                 "The existing reviewed registry provides the baseline. Publication delays and "
+                 "missing public credits can delay new entries. Product summaries are editorial."])
+    return "\n".join(rows)
 
 
 def build_cve_list(config=None):
@@ -290,7 +333,7 @@ def main():
     with open(RESEARCH, encoding="utf-8") as handle:
         original_research = handle.read()
     validate_blocks(original_readme, ("PROFILE_EVIDENCE",))
-    validate_blocks(original_research, ("CISA_LIST", "CVE_LIST", "ADVISORY_LIST", "PR_LIST"))
+    validate_blocks(original_research, ("CISA_LIST", "CVE_LIST", "ADVISORY_LIST", "PR_LIST", "UPDATE_STATUS"))
     updated_readme = replace_block(
         original_readme, "PROFILE_EVIDENCE", build_profile_evidence(config))
     updated_research = replace_block(
@@ -301,6 +344,8 @@ def main():
         updated_research, "ADVISORY_LIST", build_advisory_list(config))
     updated_research = replace_block(
         updated_research, "PR_LIST", build_merged_pr_list(config))
+    updated_research = replace_block(
+        updated_research, "UPDATE_STATUS", build_collection_status(config))
     # Validate every generated section before writing either document.
     for path, original, updated in (
             (README, original_readme, updated_readme),
