@@ -58,6 +58,12 @@
         "summary": "Multimodal media retrieval bypass enabling SSRF and local-file access."
       },
       {
+        "id": "CVE-2026-79702",
+        "source": "https://www.teltonika-networks.com/support/security-centre?report=CVE-2026-79702",
+        "product": "Teltonika Networks RutOS",
+        "summary": "Site Manager exposed wireless interface secrets to lower-privilege users. Fix included in RutOS 7.27."
+      },
+      {
         "id": "CVE-2026-80466",
         "source": "https://certvde.com/en/advisories/VDE-2026-096/",
         "product": "WAGO Controllers and Touch Panels",

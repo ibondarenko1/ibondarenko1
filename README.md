@@ -6,7 +6,7 @@ AI infrastructure · Industrial systems · Open-source security
 I investigate authorization, isolation, and input-handling flaws in software. My work combines source and protocol analysis with reproducible tests, upstream patches, and verification of vendor fixes.
 
 <!-- PROFILE_EVIDENCE:START -->
-**[14 published CVEs](RESEARCH.md#published-cves)** · **[25 merged pull requests](RESEARCH.md#merged-pull-requests)** · **[2 published CISA ICS advisories](RESEARCH.md#cisa-ics-advisories)**
+**[15 published CVEs](RESEARCH.md#published-cves)** · **[25 merged pull requests](RESEARCH.md#merged-pull-requests)** · **[2 published CISA ICS advisories](RESEARCH.md#cisa-ics-advisories)**
 <!-- PROFILE_EVIDENCE:END -->
 
 [Website](https://ibondarenko.com) · [Resume](https://ibondarenko.com/resume/) · [LinkedIn](https://www.linkedin.com/in/ievgen-bondarenko-b13098241/) · [Contact](mailto:hi@ibondarenko.com)
@@ -17,6 +17,7 @@ I investigate authorization, isolation, and input-handling flaws in software. My
 
 | Product | Work and outcome |
 | --- | --- |
+| [Teltonika Networks RutOS](https://www.teltonika-networks.com/support/security-centre?report=CVE-2026-79702) | [CVE-2026-79702](https://www.cve.org/CVERecord?id=CVE-2026-79702): Site Manager exposed wireless interface secrets to lower-privilege users. Fix included in [RutOS 7.27](https://wiki.teltonika-networks.com/view/RUTX50_Firmware_Downloads). |
 | [WAGO controllers](https://certvde.com/en/advisories/VDE-2026-096/) | Root-level command injection in routing configuration and missing authorization for PROFIBUS settings. Vendor fixes published. |
 | [Phoenix Contact PLCnext Engineer](https://www.certvde.com/en/advisories/VDE-2026-121/) | GSDX signature-verification failure, plugin signature bypass, and extraction path traversal. Fixed in 2026.6. |
 | [Moxa AIG-302](https://www.cisa.gov/news-events/ics-advisories/icsa-26-293-03) | Missing authorization on the secrets API and shared root CA private-key material. Remediation documented in a CISA ICS advisory. |
