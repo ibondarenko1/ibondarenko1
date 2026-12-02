@@ -1,17 +1,22 @@
-# Ievgen Bondarenko
-
-**Independent Security Researcher**  
-AI infrastructure · Industrial systems · Open-source security
+<p align="center">
+  <a href="https://ibondarenko.com/"><img src="assets/profile/header-v1.png" width="100%" alt="Ievgen Bondarenko, Independent Security Researcher. Industrial systems, AI infrastructure, and open source."></a>
+</p>
 
 I investigate authorization, isolation, and input-handling flaws in software. My work combines source and protocol analysis with reproducible tests, upstream patches, and verification of vendor fixes.
 
 <!-- PROFILE_EVIDENCE:START -->
-**[15 published CVEs](RESEARCH.md#published-cves)** · **[31 merged pull requests](RESEARCH.md#merged-pull-requests)** · **[3 published CISA ICS advisories](RESEARCH.md#cisa-ics-advisories)**
+<p align="center">
+  <a href="RESEARCH.md#published-cves"><img src="assets/profile/metric-cves.svg" width="260" alt="15 published CVEs"></a>
+  <a href="RESEARCH.md#merged-pull-requests"><img src="assets/profile/metric-prs.svg" width="260" alt="31 merged pull requests"></a>
+  <a href="RESEARCH.md#cisa-ics-advisories"><img src="assets/profile/metric-cisa.svg" width="260" alt="3 published CISA ICS advisories"></a>
+</p>
 
-[Updated 2026-12-02](RESEARCH.md#automatic-updates).
+<p align="center"><a href="RESEARCH.md#automatic-updates">Updated 2026-12-02</a></p>
 <!-- PROFILE_EVIDENCE:END -->
 
-[Website](https://ibondarenko.com) · [Resume](https://ibondarenko.com/resume/) · [LinkedIn](https://www.linkedin.com/in/ievgen-bondarenko-b13098241/) · [Contact](mailto:hi@ibondarenko.com)
+<p align="center">
+  <a href="https://ibondarenko.com">Website</a> · <a href="https://ibondarenko.com/resume/">Resume</a> · <a href="https://www.linkedin.com/in/ievgen-bondarenko-b13098241/">LinkedIn</a> · <a href="mailto:hi@ibondarenko.com">Contact</a>
+</p>
 
 ## Published research
 

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Refresh the profile's results and complete public research records.
 
-README.md includes compact linked counts for published work.
+README.md includes linked visual counts for published work.
 RESEARCH.md retains complete indexes of published CVEs, advisories, and PRs.
 Only marked sections are regenerated; the surrounding text is preserved.
 """
@@ -12,10 +12,13 @@ import os
 import re
 import sys
 
+import render_profile_visuals
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 README = os.path.join(ROOT, "README.md")
 RESEARCH = os.path.join(ROOT, "RESEARCH.md")
 PROFILE_BADGES = os.path.join(ROOT, "data", "profile_badges.json")
+ASSETS_DIR = os.path.join(ROOT, "assets", "profile")
 CISA_ADVISORY_RE = re.compile(r"ICSA-[0-9]{2}-[0-9]{3}-[0-9]{2}")
 
 
@@ -171,16 +174,21 @@ def markdown_text(value):
 
 
 def build_profile_evidence(config=None):
-    """Show compact counts linking to complete public records."""
+    """Show local metric cards linking to complete public records."""
     config = config or profile_badges()
     cve_count = len(config["published_cves"]["entries"])
     prs = merged_prs(config)
     cisa_count = len(cisa_advisories(config))
-    counts = (
-        f"**[{cve_count} published CVEs](RESEARCH.md#published-cves)** · "
-        f"**[{prs['count']} merged pull requests](RESEARCH.md#merged-pull-requests)** · "
-        f"**[{cisa_count} published CISA ICS advisories](RESEARCH.md#cisa-ics-advisories)**"
+    cards = (
+        ("published-cves", "metric-cves.svg", f"{cve_count} published CVEs"),
+        ("merged-pull-requests", "metric-prs.svg", f"{prs['count']} merged pull requests"),
+        ("cisa-ics-advisories", "metric-cisa.svg", f"{cisa_count} published CISA ICS advisories"),
     )
+    counts = '<p align="center">\n' + "\n".join(
+        f'  <a href="RESEARCH.md#{target}"><img src="assets/profile/{filename}" '
+        f'width="260" alt="{escape(label, quote=True)}"></a>'
+        for target, filename, label in cards
+    ) + "\n</p>"
     states = config.get("collection_status", {})
     if not states:
         return counts
@@ -188,7 +196,8 @@ def build_profile_evidence(config=None):
     label = "Updated " + latest if latest else "Update pending"
     if any(state.get("status") != "ok" for state in states.values()):
         label += "; some sources need attention"
-    return counts + "\n\n[" + label + "](RESEARCH.md#automatic-updates)."
+    return (counts + '\n\n<p align="center"><a href="RESEARCH.md#automatic-updates">'
+            + escape(label) + '</a></p>')
 
 
 def build_collection_status(config=None):
@@ -346,7 +355,8 @@ def main():
         updated_research, "PR_LIST", build_merged_pr_list(config))
     updated_research = replace_block(
         updated_research, "UPDATE_STATUS", build_collection_status(config))
-    # Validate every generated section before writing either document.
+    # Validate all document sections and SVG data before any generated write.
+    render_profile_visuals.write_assets(config, ASSETS_DIR)
     for path, original, updated in (
             (README, original_readme, updated_readme),
             (RESEARCH, original_research, updated_research)):

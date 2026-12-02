@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="286" viewBox="0 0 520 286" role="img" aria-labelledby="metric-01-title metric-01-desc">
+  <title id="metric-01-title">15 published CVEs</title>
+  <desc id="metric-01-desc">15 distinct published CVE records in the public research registry. Follow the image link for the individual records and sources.</desc>
+  <rect width="520" height="286" fill="#050506"/>
+  <rect x="0.5" y="0.5" width="519" height="285" fill="none" stroke="#ECE7DE" stroke-opacity="0.14"/>
+  <path d="M32 57.5H488" fill="none" stroke="#ECE7DE" stroke-opacity="0.14"/>
+  <g font-family="'IBM Plex Mono', Menlo, Consolas, monospace" font-size="14" letter-spacing="1.6">
+    <text x="32" y="37" fill="#7FD6E2">PUBLIC RESEARCH</text>
+    <text x="488" y="37" fill="#9C9B98" text-anchor="end">01</text>
+  </g>
+  <text x="29" y="190" fill="#ECE7DE" font-family="'Instrument Serif', Georgia, 'Times New Roman', serif" font-size="136" letter-spacing="-3">15</text>
+  <text x="32" y="244" fill="#ECE7DE" font-family="'Instrument Serif', Georgia, 'Times New Roman', serif" font-size="29">Published CVEs</text>
+  <path d="M466 240L486 220M470 220H486V236" fill="none" stroke="#7FD6E2" stroke-width="1.5"/>
+</svg>

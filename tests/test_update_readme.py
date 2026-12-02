@@ -22,6 +22,7 @@ class UpdateReadmeTests(unittest.TestCase):
                            len(config["cisa_ics"]["entries"])]
         labels = ("published CVEs", "merged pull requests", "published CISA ICS advisories")
         targets = ("published-cves", "merged-pull-requests", "cisa-ics-advisories")
+        images = ("metric-cves.svg", "metric-prs.svg", "metric-cisa.svg")
         for changed in range(3):
             with self.subTest(changed=targets[changed]):
                 varied = deepcopy(config)
@@ -35,10 +36,12 @@ class UpdateReadmeTests(unittest.TestCase):
                 else:
                     varied["cisa_ics"]["entries"].pop()
                 block = update_readme.build_profile_evidence(varied)
-                expected = " · ".join(
-                    f"**[{count} {label}](RESEARCH.md#{target})**"
-                    for count, label, target in zip(counts, labels, targets))
-                self.assertEqual(block.split("\n", 1)[0], expected)
+                self.assertEqual(block.count('<img '), 3)
+                for count, label, target, image in zip(counts, labels, targets, images):
+                    expected = (f'<a href="RESEARCH.md#{target}"><img '
+                                f'src="assets/profile/{image}" width="260" '
+                                f'alt="{count} {label}"></a>')
+                    self.assertIn(expected, block)
                 self.assertNotIn("verified", block.lower())
         original = update_readme.build_profile_evidence(config)
         config["published_advisories"]["entries"] = []
@@ -70,7 +73,8 @@ class UpdateReadmeTests(unittest.TestCase):
             research.write_text(original_research, encoding="utf-8")
             registry.write_text(json.dumps(config), encoding="utf-8")
             with patch.multiple(update_readme, README=str(readme),
-                                RESEARCH=str(research), PROFILE_BADGES=str(registry)), \
+                                RESEARCH=str(research), PROFILE_BADGES=str(registry),
+                                ASSETS_DIR=str(root / "assets" / "profile")), \
                     redirect_stdout(io.StringIO()):
                 update_readme.main()
                 generated_readme = readme.read_text(encoding="utf-8")
@@ -89,9 +93,16 @@ class UpdateReadmeTests(unittest.TestCase):
                 published = len(config["cisa_ics"]["entries"])
                 self.assertIn(f"Researcher credit in {published} published CISA ICS advisories.", generated_research)
                 self.assertNotIn("img.shields.io", generated_readme)
+                expected_assets = update_readme.render_profile_visuals.build_assets(config)
+                for filename, content in expected_assets.items():
+                    self.assertEqual((root / "assets" / "profile" / filename).read_text(
+                        encoding="utf-8"), content)
                 update_readme.main()
                 self.assertEqual(readme.read_text(encoding="utf-8"), generated_readme)
                 self.assertEqual(research.read_text(encoding="utf-8"), generated_research)
+                for filename, content in expected_assets.items():
+                    self.assertEqual((root / "assets" / "profile" / filename).read_text(
+                        encoding="utf-8"), content)
 
     def test_failed_source_exposes_last_success_without_claiming_current_data(self):
         config = update_readme.profile_badges()
@@ -136,7 +147,8 @@ class UpdateReadmeTests(unittest.TestCase):
                 research.write_text(original_research, encoding="utf-8")
                 registry.write_text(json.dumps(config), encoding="utf-8")
                 with patch.multiple(update_readme, README=str(readme),
-                                    RESEARCH=str(research), PROFILE_BADGES=str(registry)), \
+                                    RESEARCH=str(research), PROFILE_BADGES=str(registry),
+                                    ASSETS_DIR=str(root / "assets" / "profile")), \
                         patch("builtins.open", wraps=open) as opened:
                     with self.assertRaisesRegex(SystemExit, error):
                         update_readme.main()
@@ -145,6 +157,7 @@ class UpdateReadmeTests(unittest.TestCase):
                         self.assertFalse(any(flag in mode for flag in "wax+"))
                 self.assertEqual(readme.read_text(encoding="utf-8"), original_readme)
                 self.assertEqual(research.read_text(encoding="utf-8"), original_research)
+                self.assertFalse((root / "assets").exists())
 
     def test_complete_indexes_contain_every_entry(self):
         config = update_readme.profile_badges()

@@ -43,10 +43,10 @@ jobs:
 
       - name: Commit successful updates and source status
         run: |
-          if [ -n "$(git status --porcelain README.md RESEARCH.md data/profile_badges.json)" ]; then
+          if [ -n "$(git status --porcelain README.md RESEARCH.md data/profile_badges.json assets/profile/metric-cves.svg assets/profile/metric-prs.svg assets/profile/metric-cisa.svg)" ]; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add README.md RESEARCH.md data/profile_badges.json
+            git add README.md RESEARCH.md data/profile_badges.json assets/profile/metric-cves.svg assets/profile/metric-prs.svg assets/profile/metric-cisa.svg
             git commit -m "chore: refresh profile evidence and source status"
             git push
           else
