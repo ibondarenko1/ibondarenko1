@@ -6,7 +6,7 @@ AI infrastructure · Industrial systems · Open-source security
 I investigate authorization, isolation, and input-handling flaws in software. My work combines source and protocol analysis with reproducible tests, upstream patches, and verification of vendor fixes.
 
 <!-- PROFILE_EVIDENCE:START -->
-**[15 published CVEs](RESEARCH.md#published-cves)** · **[31 merged pull requests](RESEARCH.md#merged-pull-requests)** · **[2 published CISA ICS advisories](RESEARCH.md#cisa-ics-advisories)**
+**[15 published CVEs](RESEARCH.md#published-cves)** · **[31 merged pull requests](RESEARCH.md#merged-pull-requests)** · **[3 published CISA ICS advisories](RESEARCH.md#cisa-ics-advisories)**
 
 [Updated 2026-12-02; some sources need attention](RESEARCH.md#automatic-updates).
 <!-- PROFILE_EVIDENCE:END -->

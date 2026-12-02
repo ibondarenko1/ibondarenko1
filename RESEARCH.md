@@ -38,12 +38,13 @@ Public advisories acknowledging my research.
 <!-- CISA_LIST:START -->
 ## CISA ICS advisories
 
-Researcher credit in 2 published CISA ICS advisories.
+Researcher credit in 3 published CISA ICS advisories.
 
 | Product | Advisory | Published |
 | --- | --- | --- |
 | Lantronix G520 Series Cellular Gateway | [ICSA-26-272-01](https://www.cisa.gov/news-events/ics-advisories/icsa-26-272-01) | 2026-09-29 |
 | Moxa AIG-302 ThingsPro Edge | [ICSA-26-293-03](https://www.cisa.gov/news-events/ics-advisories/icsa-26-293-03) | 2026-10-20 |
+| WAGO OS Linux | [ICSA-26-335-01](https://www.cisa.gov/news-events/ics-advisories/icsa-26-335-01) | 2026-12-01 |
 <!-- CISA_LIST:END -->
 
 <!-- PR_LIST:START -->
@@ -95,12 +96,12 @@ Counts refresh daily from public sources. CVEs require a published record and re
 
 | Source | Last successful check (UTC) | Latest attempt |
 | --- | --- | --- |
-| Public merged pull requests | 2026-12-02T19:51:08Z | Successful |
-| CISA ICS advisories | Not yet checked | Failed; previous data retained |
-| CVE List credits and publication state | 2026-12-02T19:51:08Z | Successful |
+| Public merged pull requests | 2026-12-02T19:55:29Z | Successful |
+| CISA ICS advisories | 2026-12-02T19:55:29Z | Successful |
+| CVE List credits and publication state | 2026-12-02T19:55:29Z | Successful |
 | Repository advisories and OPC Foundation | Not yet checked | Failed; previous data retained |
-| Global GitHub advisories | 2026-12-02T19:51:08Z | Successful |
-| Teltonika Security Centre | 2026-12-02T19:51:08Z | Successful |
+| Global GitHub advisories | 2026-12-02T19:55:29Z | Successful |
+| Teltonika Security Centre | 2026-12-02T19:55:29Z | Successful |
 
 [Workflow runs](https://github.com/ibondarenko1/ibondarenko1/actions/workflows/update-readme.yml) · [Source registry](data/profile_badges.json). Source failures retain the last verified data and make the workflow fail visibly.
 

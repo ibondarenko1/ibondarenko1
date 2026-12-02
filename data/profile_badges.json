@@ -104,15 +104,28 @@
         "advisory": "ICSA-26-272-01",
         "product": "Lantronix G520 Series Cellular Gateway",
         "published_at": "2026-09-29",
-        "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-272-01"
+        "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-272-01",
+        "credit_source": "https://github.com/cisagov/CSAF/blob/e0cb4058c4d9702bf9530ece81da208e39eb1ded/csaf_files/OT/white/2026/icsa-26-272-01.json"
       },
       {
         "advisory": "ICSA-26-293-03",
         "product": "Moxa AIG-302 ThingsPro Edge",
         "published_at": "2026-10-20",
-        "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-293-03"
+        "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-293-03",
+        "credit_source": "https://github.com/cisagov/CSAF/blob/e0cb4058c4d9702bf9530ece81da208e39eb1ded/csaf_files/OT/white/2026/icsa-26-293-03.json"
+      },
+      {
+        "advisory": "ICSA-26-335-01",
+        "product": "WAGO OS Linux",
+        "published_at": "2026-12-01",
+        "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-335-01",
+        "credit_source": "https://github.com/cisagov/CSAF/blob/e0cb4058c4d9702bf9530ece81da208e39eb1ded/csaf_files/OT/white/2026/icsa-26-335-01.json"
       }
-    ]
+    ],
+    "source_url": "https://github.com/cisagov/CSAF",
+    "source_revision": "e0cb4058c4d9702bf9530ece81da208e39eb1ded",
+    "scanned_documents": 3708,
+    "verified_at": "2026-12-02"
   },
   "advisory_sources": {
     "github_repositories": [
@@ -369,33 +382,33 @@
   "collection_status": {
     "merged_prs": {
       "status": "ok",
-      "last_attempt": "2026-12-02T19:51:08Z",
-      "last_success": "2026-12-02T19:51:08Z"
+      "last_attempt": "2026-12-02T19:55:29Z",
+      "last_success": "2026-12-02T19:55:29Z"
     },
     "cisa_ics": {
-      "status": "error",
-      "last_attempt": "2026-12-02T19:51:08Z",
-      "error": "HTTPError"
+      "status": "ok",
+      "last_attempt": "2026-12-02T19:55:29Z",
+      "last_success": "2026-12-02T19:55:29Z"
     },
     "cve_list": {
       "status": "ok",
-      "last_attempt": "2026-12-02T19:51:08Z",
-      "last_success": "2026-12-02T19:51:08Z"
+      "last_attempt": "2026-12-02T19:55:29Z",
+      "last_success": "2026-12-02T19:55:29Z"
     },
     "vendor_advisories": {
       "status": "error",
-      "last_attempt": "2026-12-02T19:51:08Z",
-      "error": "HTTPError"
+      "last_attempt": "2026-12-02T19:55:29Z",
+      "error": "ValueError"
     },
     "global_advisories": {
       "status": "ok",
-      "last_attempt": "2026-12-02T19:51:08Z",
-      "last_success": "2026-12-02T19:51:08Z"
+      "last_attempt": "2026-12-02T19:55:29Z",
+      "last_success": "2026-12-02T19:55:29Z"
     },
     "teltonika": {
       "status": "ok",
-      "last_attempt": "2026-12-02T19:51:08Z",
-      "last_success": "2026-12-02T19:51:08Z"
+      "last_attempt": "2026-12-02T19:55:29Z",
+      "last_success": "2026-12-02T19:55:29Z"
     }
   },
   "discovery": {
@@ -406,8 +419,8 @@
     "global_advisories": {
       "completed_through": "2026-12-02",
       "verified_at": "2026-12-02",
-      "scan_started_at": "2026-11-25",
-      "scanned_records": 5211,
+      "scan_started_at": "2026-11-29",
+      "scanned_records": 3628,
       "source_url": "https://api.github.com/advisories"
     }
   }
