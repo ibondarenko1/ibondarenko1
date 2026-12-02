@@ -8,7 +8,7 @@ I investigate authorization, isolation, and input-handling flaws in software. My
 <!-- PROFILE_EVIDENCE:START -->
 **[15 published CVEs](RESEARCH.md#published-cves)** · **[31 merged pull requests](RESEARCH.md#merged-pull-requests)** · **[3 published CISA ICS advisories](RESEARCH.md#cisa-ics-advisories)**
 
-[Updated 2026-12-02; some sources need attention](RESEARCH.md#automatic-updates).
+[Updated 2026-12-02](RESEARCH.md#automatic-updates).
 <!-- PROFILE_EVIDENCE:END -->
 
 [Website](https://ibondarenko.com) · [Resume](https://ibondarenko.com/resume/) · [LinkedIn](https://www.linkedin.com/in/ievgen-bondarenko-b13098241/) · [Contact](mailto:hi@ibondarenko.com)
