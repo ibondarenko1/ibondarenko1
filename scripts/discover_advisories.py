@@ -36,6 +36,10 @@ def require_public_repository(repository):
     if (record.get("private") is not False
             or record.get("full_name", "").lower() != repository.lower()):
         raise ValueError("Advisory source must be the expected public repository")
+    repository_id = record.get("id")
+    if isinstance(repository_id, bool) or not isinstance(repository_id, int) or repository_id <= 0:
+        raise ValueError("Invalid public advisory repository ID")
+    return repository_id
 
 
 def public_advisory_page(url):
@@ -58,15 +62,19 @@ def public_advisory_page(url):
 
 
 def github_advisories(repository):
-    require_public_repository(repository)
+    repository_id = require_public_repository(repository)
     prefix = "https://api.github.com/repos/" + repository + "/security-advisories"
+    # GitHub emits its numeric canonical route in Link headers (observed for
+    # vllm-project/vllm). Bind it to the same already-verified public repository.
+    paths = {"/repos/" + repository + "/security-advisories",
+             "/repositories/" + str(repository_id) + "/security-advisories"}
     url = prefix + "?state=published&sort=updated&direction=desc&per_page=100"
     visited = set()
     while url:
         parsed = urlsplit(url)
         query = parse_qs(parsed.query, keep_blank_values=True)
         if (url in visited or parsed.scheme != "https" or parsed.netloc != "api.github.com"
-                or parsed.path != "/repos/" + repository + "/security-advisories"
+                or parsed.path not in paths
                 or parsed.fragment or query.get("state") != ["published"]
                 or set(query) - {"state", "sort", "direction", "per_page", "after", "before"}):
             raise ValueError("Unexpected GitHub advisory pagination URL")

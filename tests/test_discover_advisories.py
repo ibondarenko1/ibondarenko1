@@ -69,7 +69,7 @@ class DiscoverAdvisoriesTests(unittest.TestCase):
         next_url = prefix + "?after=cursor&state=published"
         record = github_record()
         record["private_fork"] = {"name": "private-collaboration"}
-        responses = [b'{"full_name":"mlflow/mlflow","private":false}',
+        responses = [b'{"id":136202695,"full_name":"mlflow/mlflow","private":false}',
                      (json.dumps([record]).encode(), {"Link": '<' + next_url + '>; rel="next"'}),
                      (b'[]', {})]
         with patch.object(discovery, "get", side_effect=responses) as fetch:
@@ -84,7 +84,7 @@ class DiscoverAdvisoriesTests(unittest.TestCase):
         record = github_record()
         record["state"] = "draft"
         with patch.object(discovery, "get", side_effect=[
-                b'{"full_name":"mlflow/mlflow","private":false}', (json.dumps([record]).encode(), {})]):
+                b'{"id":136202695,"full_name":"mlflow/mlflow","private":false}', (json.dumps([record]).encode(), {})]):
             with self.assertRaisesRegex(ValueError, "unpublished"):
                 list(discovery.github_advisories("mlflow/mlflow"))
 
@@ -94,7 +94,7 @@ class DiscoverAdvisoriesTests(unittest.TestCase):
                 "https://api.github.com/repos/mlflow/mlflow/security-advisories?state=draft",
                 "https://example.com/repos/mlflow/mlflow/security-advisories?state=published"):
             with patch.object(discovery, "get", side_effect=[
-                    b'{"full_name":"mlflow/mlflow","private":false}',
+                    b'{"id":136202695,"full_name":"mlflow/mlflow","private":false}',
                     (b'[]', {"Link": '<' + next_url + '>; rel="next"'})]) as fetch:
                 with self.assertRaisesRegex(ValueError, "pagination URL"):
                     list(discovery.github_advisories("mlflow/mlflow"))
@@ -118,13 +118,31 @@ class DiscoverAdvisoriesTests(unittest.TestCase):
             self.assertEqual(fetch.call_count, 1)
 
     def test_opc_tree_uses_authenticated_quota_and_raw_document_is_anonymous(self):
-        replies = [b'{"full_name":"OPCFoundation/OPC-SecurityAdvisories","private":false}',
+        replies = [b'{"id":123,"full_name":"OPCFoundation/OPC-SecurityAdvisories","private":false}',
                    json.dumps({"truncated": False, "tree": [{"type": "blob", "path": OPC_PATH}]}).encode(),
                    json.dumps(opc_record()).encode()]
         with patch.object(discovery, "get", side_effect=replies) as fetch:
             entries = list(discovery.discover_opc())
         self.assertEqual(len(entries), 1)
         self.assertEqual([call.kwargs["authenticated"] for call in fetch.call_args_list], [True, True, False])
+
+    def test_numeric_canonical_pagination_matches_validated_public_repository(self):
+        # Real vLLM Link header shape returned by GitHub on 2026-12-02.
+        next_url = ("https://api.github.com/repositories/599547518/security-advisories"
+                    "?state=published&sort=updated&direction=desc&per_page=100"
+                    "&after=Y3Vyc29yOnYyOpK0MjAyNi0wMi0wMlQxNDo1ODo1M1rOAAaemQ%3D%3D")
+        replies = [b'{"id":599547518,"full_name":"vllm-project/vllm","private":false}',
+                   (b'[]', {"Link": '<' + next_url + '>; rel="next"'}), (b'[]', {})]
+        with patch.object(discovery, "get", side_effect=replies) as fetch:
+            self.assertEqual(list(discovery.github_advisories("vllm-project/vllm")), [])
+        self.assertEqual(fetch.call_args_list[-1].args[0], next_url)
+        wrong = next_url.replace("599547518", "599547519")
+        replies = [b'{"id":599547518,"full_name":"vllm-project/vllm","private":false}',
+                   (b'[]', {"Link": '<' + wrong + '>; rel="next"'})]
+        with patch.object(discovery, "get", side_effect=replies) as fetch:
+            with self.assertRaisesRegex(ValueError, "pagination URL"):
+                list(discovery.github_advisories("vllm-project/vllm"))
+        self.assertEqual(fetch.call_count, 2)
 
     def test_opc_gcve_requires_final_public_direct_credit(self):
         self.assertEqual(discovery.opc_entries(opc_record(), OPC_PATH)[0]["id"], "GCVE-105-2026-011")
