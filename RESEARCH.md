@@ -96,12 +96,12 @@ Counts refresh daily from public sources. CVEs require a published record and re
 
 | Source | Last successful check (UTC) | Latest attempt |
 | --- | --- | --- |
-| Public merged pull requests | 2026-12-02T19:58:32Z | Successful |
-| CISA ICS advisories | 2026-12-02T19:58:32Z | Successful |
-| CVE List credits and publication state | 2026-12-02T19:58:32Z | Successful |
-| Repository advisories and OPC Foundation | 2026-12-02T19:58:32Z | Successful |
-| Global GitHub advisories | 2026-12-02T19:58:32Z | Successful |
-| Teltonika Security Centre | 2026-12-02T19:58:32Z | Successful |
+| Public merged pull requests | 2026-12-02T21:05:14Z | Successful |
+| CISA ICS advisories | 2026-12-02T21:05:14Z | Successful |
+| CVE List credits and publication state | 2026-12-02T21:05:14Z | Successful |
+| Repository advisories and OPC Foundation | 2026-12-02T21:05:14Z | Successful |
+| Global GitHub advisories | 2026-12-02T21:05:14Z | Successful |
+| Teltonika Security Centre | 2026-12-02T21:05:14Z | Successful |
 
 [Workflow runs](https://github.com/ibondarenko1/ibondarenko1/actions/workflows/update-readme.yml) · [Source registry](data/profile_badges.json). Source failures retain the last verified data and make the workflow fail visibly.
 
