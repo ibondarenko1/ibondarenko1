@@ -18,7 +18,7 @@ Published CVEs with public researcher credit. Listed roles follow the source adv
 - [CVE-2026-46517](https://github.com/advisories/GHSA-9xq9-36w5-q796) · **LMDeploy**: Unsafe remote-code trust during model initialization.
 - [CVE-2026-64849](https://github.com/advisories/GHSA-7gwp-5pfp-969j) · **MLflow**: Unauthenticated webhook SSRF via redirects and DNS rebinding.
 - [CVE-2026-73560](https://github.com/advisories/GHSA-4hhp-h66f-j5j7) · **vLLM**: Multimodal media retrieval bypass enabling SSRF and local-file access.
-- [CVE-2026-79702](https://www.teltonika-networks.com/support/security-centre?report=CVE-2026-79702) · **Teltonika Networks RutOS**: Site Manager exposed wireless interface secrets to lower-privilege users. Fix included in RutOS 7.27.
+- [CVE-2026-79702](https://www.teltonika-networks.com/support/security-centre?report=CVE-2026-79702) · **Teltonika Networks RutOS**: Site Manager exposed wireless interface secrets to lower-privilege users. Fix included in RutOS 7.27. Credit: acknowledged.
 - [CVE-2026-80466](https://certvde.com/en/advisories/VDE-2026-096/) · **WAGO Controllers and Touch Panels**: Stored command injection in WBM routing configuration, executed by a privileged helper.
 - [CVE-2026-84173](https://www.cve.org/CVERecord?id=CVE-2026-84173) · **Eclipse Ankaios**: Authorization bypass in Control Interface workload rules.
 - [CVE-2026-84409](https://www.cisa.gov/news-events/ics-advisories/icsa-26-272-01) · **Lantronix G520**: Cross-site scripting through update metadata.
@@ -49,12 +49,18 @@ Researcher credit in 2 published CISA ICS advisories.
 <!-- PR_LIST:START -->
 ## Merged pull requests
 
-25 merged pull requests authored by ibondarenko1 outside personal repositories. Includes code, tests, documentation, detection queries, resource entries, and workflow experiments. Company workflow experiments are labelled below.
+31 merged pull requests authored by ibondarenko1 outside personal repositories. Includes code, tests, documentation, detection queries, resource entries, and workflow experiments. Company workflow experiments are labelled below.
 
-[Source query](https://github.com/search?q=is%3Apr+author%3Aibondarenko1+is%3Amerged+-user%3Aibondarenko1&type=pullrequests). Verified 2026-11-23.
+[Source query](https://github.com/search?q=is%3Apr+author%3Aibondarenko1+is%3Amerged+-user%3Aibondarenko1+is%3Apublic&type=pullrequests). Verified 2026-12-02.
 
 | Pull request | Contribution | Merged |
 | --- | --- | --- |
+| [google/bumble#1043](https://github.com/google/bumble/pull/1043) | Decode advertising TX power as a signed octet | 2026-12-01 |
+| [google/bumble#1046](https://github.com/google/bumble/pull/1046) | Decode long advertising intervals as integers | 2026-12-01 |
+| [google/osv-scanner#3342](https://github.com/google/osv-scanner/pull/3342) | fix: keep distinct Git commits in report aggregation | 2026-12-01 |
+| [ipspace/netlab#4221](https://github.com/ipspace/netlab/pull/4221) | Fix allocation policy precedence for named prefixes | 2026-11-29 |
+| [ipspace/netlab#4222](https://github.com/ipspace/netlab/pull/4222) | Serialize netlab inspect results as valid JSON | 2026-11-29 |
+| [ipspace/netlab#4231](https://github.com/ipspace/netlab/pull/4231) | Fix report command exit status for missing templates | 2026-11-29 |
 | [interuss/dss#1788](https://github.com/interuss/dss/pull/1788) | Enforce request-level scopes for SCD subscription notifications | 2026-10-20 |
 | [gvisor/gvisor#13161](https://github.com/gvisor/gvisor/pull/13161) | nftables: validate csumOffset bounds in payloadSet evaluate | 2026-09-26 |
 | [gvisor/gvisor#13215](https://github.com/gvisor/gvisor/pull/13215) | cgroupfs: drop registry entries on filesystem release | 2026-09-25 |
@@ -89,12 +95,12 @@ Counts refresh daily from public sources. CVEs require a published record and re
 
 | Source | Last successful check (UTC) | Latest attempt |
 | --- | --- | --- |
-| Public merged pull requests | Not yet checked | Not checked |
-| CISA ICS advisories | Not yet checked | Not checked |
-| CVE List credits and publication state | Not yet checked | Not checked |
-| Repository advisories and OPC Foundation | Not yet checked | Not checked |
-| Global GitHub advisories | Not yet checked | Not checked |
-| Teltonika Security Centre | Not yet checked | Not checked |
+| Public merged pull requests | 2026-12-02T19:51:08Z | Successful |
+| CISA ICS advisories | Not yet checked | Failed; previous data retained |
+| CVE List credits and publication state | 2026-12-02T19:51:08Z | Successful |
+| Repository advisories and OPC Foundation | Not yet checked | Failed; previous data retained |
+| Global GitHub advisories | 2026-12-02T19:51:08Z | Successful |
+| Teltonika Security Centre | 2026-12-02T19:51:08Z | Successful |
 
 [Workflow runs](https://github.com/ibondarenko1/ibondarenko1/actions/workflows/update-readme.yml) · [Source registry](data/profile_badges.json). Source failures retain the last verified data and make the workflow fail visibly.
 

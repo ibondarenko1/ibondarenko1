@@ -61,7 +61,9 @@
         "id": "CVE-2026-79702",
         "source": "https://www.teltonika-networks.com/support/security-centre?report=CVE-2026-79702",
         "product": "Teltonika Networks RutOS",
-        "summary": "Site Manager exposed wireless interface secrets to lower-privilege users. Fix included in RutOS 7.27."
+        "summary": "Site Manager exposed wireless interface secrets to lower-privilege users. Fix included in RutOS 7.27.",
+        "credit": "acknowledged",
+        "credit_source": "https://www.teltonika-networks.com/support/security-centre?report=CVE-2026-79702"
       },
       {
         "id": "CVE-2026-80466",
@@ -93,7 +95,8 @@
         "product": "Lantronix G520",
         "summary": "Improper cryptographic signature verification of update packages."
       }
-    ]
+    ],
+    "verified_at": "2026-12-02"
   },
   "cisa_ics": {
     "entries": [
@@ -140,10 +143,52 @@
     ]
   },
   "merged_prs": {
-    "count": 25,
-    "verified_at": "2026-11-23",
-    "url": "https://github.com/search?q=is%3Apr+author%3Aibondarenko1+is%3Amerged+-user%3Aibondarenko1&type=pullrequests",
+    "count": 31,
+    "verified_at": "2026-12-02",
+    "url": "https://github.com/search?q=is%3Apr+author%3Aibondarenko1+is%3Amerged+-user%3Aibondarenko1+is%3Apublic&type=pullrequests",
     "entries": [
+      {
+        "repository": "google/bumble",
+        "title": "Decode advertising TX power as a signed octet",
+        "url": "https://github.com/google/bumble/pull/1043",
+        "merged_at": "2026-12-01T13:01:55Z",
+        "workflow_experiment": false
+      },
+      {
+        "repository": "google/bumble",
+        "title": "Decode long advertising intervals as integers",
+        "url": "https://github.com/google/bumble/pull/1046",
+        "merged_at": "2026-12-01T13:01:06Z",
+        "workflow_experiment": false
+      },
+      {
+        "repository": "google/osv-scanner",
+        "title": "fix: keep distinct Git commits in report aggregation",
+        "url": "https://github.com/google/osv-scanner/pull/3342",
+        "merged_at": "2026-12-01T01:25:15Z",
+        "workflow_experiment": false
+      },
+      {
+        "repository": "ipspace/netlab",
+        "title": "Fix allocation policy precedence for named prefixes",
+        "url": "https://github.com/ipspace/netlab/pull/4221",
+        "merged_at": "2026-11-29T09:06:55Z",
+        "workflow_experiment": false
+      },
+      {
+        "repository": "ipspace/netlab",
+        "title": "Serialize netlab inspect results as valid JSON",
+        "url": "https://github.com/ipspace/netlab/pull/4222",
+        "merged_at": "2026-11-29T08:42:08Z",
+        "workflow_experiment": false
+      },
+      {
+        "repository": "ipspace/netlab",
+        "title": "Fix report command exit status for missing templates",
+        "url": "https://github.com/ipspace/netlab/pull/4231",
+        "merged_at": "2026-11-29T06:12:57Z",
+        "workflow_experiment": false
+      },
       {
         "repository": "interuss/dss",
         "title": "Enforce request-level scopes for SCD subscription notifications",
@@ -320,5 +365,50 @@
         "workflow_experiment": false
       }
     ]
+  },
+  "collection_status": {
+    "merged_prs": {
+      "status": "ok",
+      "last_attempt": "2026-12-02T19:51:08Z",
+      "last_success": "2026-12-02T19:51:08Z"
+    },
+    "cisa_ics": {
+      "status": "error",
+      "last_attempt": "2026-12-02T19:51:08Z",
+      "error": "HTTPError"
+    },
+    "cve_list": {
+      "status": "ok",
+      "last_attempt": "2026-12-02T19:51:08Z",
+      "last_success": "2026-12-02T19:51:08Z"
+    },
+    "vendor_advisories": {
+      "status": "error",
+      "last_attempt": "2026-12-02T19:51:08Z",
+      "error": "HTTPError"
+    },
+    "global_advisories": {
+      "status": "ok",
+      "last_attempt": "2026-12-02T19:51:08Z",
+      "last_success": "2026-12-02T19:51:08Z"
+    },
+    "teltonika": {
+      "status": "ok",
+      "last_attempt": "2026-12-02T19:51:08Z",
+      "last_success": "2026-12-02T19:51:08Z"
+    }
+  },
+  "discovery": {
+    "cve_list": {
+      "completed_through": "2026-12-01",
+      "scanned_from": "2026-11-29"
+    },
+    "global_advisories": {
+      "completed_through": "2026-12-02",
+      "verified_at": "2026-12-02",
+      "scan_started_at": "2026-11-25",
+      "scanned_records": 5211,
+      "source_url": "https://api.github.com/advisories"
+    }
   }
 }
