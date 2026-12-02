@@ -111,7 +111,9 @@ def archive_entries(payload, revision, now=None):
 
 def discover_cisa(now=None):
     """Pin one official commit, then inspect every public historical ICS file."""
-    reference = json.loads(get(REF_URL, authenticated=False))
+    # This fixed official public repository has no private case content. Use
+    # the Actions token's API quota instead of the runner's shared anonymous IP.
+    reference = json.loads(get(REF_URL, authenticated=True))
     if reference.get("ref") != "refs/heads/" + BRANCH:
         raise ValueError("Unexpected CISA repository reference")
     obj = reference.get("object", {})

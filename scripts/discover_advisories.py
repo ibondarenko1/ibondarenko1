@@ -1,14 +1,16 @@
 #!/usr/bin/env python3
 """Import public researcher credits absent from CVE List finder fields.
 
-GitHub advisories are fetched anonymously and must have an accepted finder or
-reporter credit. OPC Foundation CSAF documents must be final and TLP:WHITE/CLEAR.
+GitHub API reads use the workflow quota and request only public repositories and
+published advisories with accepted finder/reporter credits. OPC Foundation CSAF
+documents must be final and TLP:WHITE/CLEAR.
 GCVE/GHSA records remain separate from the CVE count until a CVE is PUBLISHED.
 """
 import json
 import re
 import urllib.error
 from pathlib import PurePosixPath
+from urllib.parse import parse_qs, urlsplit
 
 from discover_cves import CVE, IDENTITY, MANIFEST, get
 
@@ -17,27 +19,68 @@ GHSA = re.compile(r"^GHSA-[23456789cfghjmpqrvwx]{4}(?:-[23456789cfghjmpqrvwx]{4}
 GCVE = re.compile(r"^GCVE-\d+-\d{4}-\d+$")
 OPC_REPO = "OPCFoundation/OPC-SecurityAdvisories"
 OPC_PATH = re.compile(r"^csaf/\d{4}/\d{3}/gcve-\d+-\d{4}-\d+\.json$")
+PUBLIC_ADVISORY_FIELDS = {
+    "ghsa_id", "cve_id", "state", "published_at", "withdrawn_at", "html_url",
+    "summary", "vulnerabilities", "credits_detailed",
+}
 
 
-def public_json(url):
-    # An Actions token scoped to this profile cannot read another repository's
-    # advisories. Anonymous reads also prevent private advisory disclosure.
-    return json.loads(get(url, authenticated=False))
+def public_json(url, authenticated=False):
+    return json.loads(get(url, authenticated=authenticated))
+
+
+def require_public_repository(repository):
+    if not re.fullmatch(r"[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+", repository):
+        raise ValueError("Invalid public advisory repository")
+    record = public_json("https://api.github.com/repos/" + repository, authenticated=True)
+    if (record.get("private") is not False
+            or record.get("full_name", "").lower() != repository.lower()):
+        raise ValueError("Advisory source must be the expected public repository")
+
+
+def public_advisory_page(url):
+    """Public GET needs no advisory permission, even with a scoped Actions token."""
+    try:
+        return get(url, authenticated=True, with_headers=True)
+    except urllib.error.HTTPError as error:
+        if error.code != 403 or error.headers.get("X-RateLimit-Remaining") == "0":
+            raise
+        # Some GitHub token integrations reject public advisory reads. Fall back
+        # only for that permission error; quota failures remain visible failures.
+        try:
+            message = json.loads(error.read()).get("message", "").lower().rstrip(".")
+        except (ValueError, AttributeError):
+            raise error
+        if message not in {"resource not accessible by integration",
+                           "resource not accessible by personal access token"}:
+            raise
+        return get(url, authenticated=False, with_headers=True)
 
 
 def github_advisories(repository):
+    require_public_repository(repository)
     prefix = "https://api.github.com/repos/" + repository + "/security-advisories"
     url = prefix + "?state=published&sort=updated&direction=desc&per_page=100"
     visited = set()
     while url:
-        if url in visited or not url.startswith(prefix + "?"):
+        parsed = urlsplit(url)
+        query = parse_qs(parsed.query, keep_blank_values=True)
+        if (url in visited or parsed.scheme != "https" or parsed.netloc != "api.github.com"
+                or parsed.path != "/repos/" + repository + "/security-advisories"
+                or parsed.fragment or query.get("state") != ["published"]
+                or set(query) - {"state", "sort", "direction", "per_page", "after", "before"}):
             raise ValueError("Unexpected GitHub advisory pagination URL")
         visited.add(url)
-        payload, headers = get(url, authenticated=False, with_headers=True)
+        payload, headers = public_advisory_page(url)
         records = json.loads(payload)
-        if not isinstance(records, list):
+        if not isinstance(records, list) or not all(isinstance(item, dict) for item in records):
             raise ValueError("Unexpected GitHub advisory response")
-        yield from records
+        for record in records:
+            if record.get("state") != "published":
+                raise ValueError("Public advisory query returned an unpublished record")
+            # Do not retain collaboration lists, private-fork metadata or other
+            # fields that authentication may expose beside a published advisory.
+            yield {key: value for key, value in record.items() if key in PUBLIC_ADVISORY_FIELDS}
         match = re.search(r'<([^>]+)>;\s*rel="next"', headers.get("Link", ""))
         url = match.group(1) if match else None
 
@@ -106,8 +149,9 @@ def opc_entries(document, path):
 
 
 def discover_opc():
+    require_public_repository(OPC_REPO)
     tree = public_json("https://api.github.com/repos/" + OPC_REPO
-                       + "/git/trees/latest?recursive=1")
+                       + "/git/trees/latest?recursive=1", authenticated=True)
     if tree.get("truncated"):
         raise RuntimeError("Incomplete OPC advisory tree")
     for item in tree["tree"]:

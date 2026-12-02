@@ -112,7 +112,7 @@ class CisaDiscoveryTests(unittest.TestCase):
             discover_cisa.archive_entries(archive([(PATH, document()), (PATH, document())]),
                                           REVISION, NOW)
 
-    def test_full_snapshot_is_pinned_and_anonymous(self):
+    def test_full_snapshot_is_pinned_and_uses_public_api_quota(self):
         reference = {"ref": "refs/heads/develop",
                      "object": {"type": "commit", "sha": REVISION}}
         with patch.object(discover_cisa, "get", side_effect=[
@@ -122,8 +122,8 @@ class CisaDiscoveryTests(unittest.TestCase):
         self.assertEqual(evidence["source_revision"], REVISION)
         self.assertEqual(fetch.call_args_list[1].args[0],
                          "https://codeload.github.com/cisagov/CSAF/tar.gz/" + REVISION)
-        self.assertTrue(all(call.kwargs["authenticated"] is False
-                            for call in fetch.call_args_list))
+        self.assertTrue(fetch.call_args_list[0].kwargs["authenticated"])
+        self.assertFalse(fetch.call_args_list[1].kwargs["authenticated"])
 
     def test_disappearing_credit_cannot_overwrite_previous_complete_result(self):
         config = {"cisa_ics": {"entries": [{"advisory": "ICSA-26-272-01"}],

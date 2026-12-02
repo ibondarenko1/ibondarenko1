@@ -1,6 +1,9 @@
 import pathlib
+import io
+import json
 import sys
 import unittest
+import urllib.error
 from copy import deepcopy
 from unittest.mock import patch
 
@@ -61,13 +64,67 @@ class DiscoverAdvisoriesTests(unittest.TestCase):
         record["description"] = "Ievgen Bondarenko is mentioned here."
         self.assertIsNone(discovery.github_entry(record, "mlflow/mlflow"))
 
-    def test_published_list_follows_cursor_pagination_without_authentication(self):
+    def test_published_list_follows_cursor_pagination_with_workflow_quota(self):
         prefix = "https://api.github.com/repos/mlflow/mlflow/security-advisories"
         next_url = prefix + "?after=cursor&state=published"
-        responses = [(b'[1]', {"Link": '<' + next_url + '>; rel="next"'}), (b'[2]', {})]
+        record = github_record()
+        record["private_fork"] = {"name": "private-collaboration"}
+        responses = [b'{"full_name":"mlflow/mlflow","private":false}',
+                     (json.dumps([record]).encode(), {"Link": '<' + next_url + '>; rel="next"'}),
+                     (b'[]', {})]
         with patch.object(discovery, "get", side_effect=responses) as fetch:
-            self.assertEqual(list(discovery.github_advisories("mlflow/mlflow")), [1, 2])
-        self.assertTrue(all(call.kwargs["authenticated"] is False for call in fetch.call_args_list))
+            self.assertEqual(list(discovery.github_advisories("mlflow/mlflow")), [github_record()])
+        self.assertTrue(all(call.kwargs["authenticated"] is True for call in fetch.call_args_list))
+
+    def test_private_repository_and_unpublished_page_are_rejected(self):
+        with patch.object(discovery, "get", return_value=b'{"full_name":"mlflow/mlflow","private":true}') as fetch:
+            with self.assertRaisesRegex(ValueError, "public repository"):
+                list(discovery.github_advisories("mlflow/mlflow"))
+        self.assertEqual(fetch.call_count, 1)
+        record = github_record()
+        record["state"] = "draft"
+        with patch.object(discovery, "get", side_effect=[
+                b'{"full_name":"mlflow/mlflow","private":false}', (json.dumps([record]).encode(), {})]):
+            with self.assertRaisesRegex(ValueError, "unpublished"):
+                list(discovery.github_advisories("mlflow/mlflow"))
+
+    def test_pagination_cannot_remove_published_filter_or_change_host(self):
+        for next_url in (
+                "https://api.github.com/repos/mlflow/mlflow/security-advisories?after=cursor",
+                "https://api.github.com/repos/mlflow/mlflow/security-advisories?state=draft",
+                "https://example.com/repos/mlflow/mlflow/security-advisories?state=published"):
+            with patch.object(discovery, "get", side_effect=[
+                    b'{"full_name":"mlflow/mlflow","private":false}',
+                    (b'[]', {"Link": '<' + next_url + '>; rel="next"'})]) as fetch:
+                with self.assertRaisesRegex(ValueError, "pagination URL"):
+                    list(discovery.github_advisories("mlflow/mlflow"))
+            self.assertEqual(fetch.call_count, 2)
+
+    def test_permission_denial_can_retry_public_endpoint_anonymously(self):
+        error = urllib.error.HTTPError("https://api.github.com/example", 403, "Forbidden", {},
+                    io.BytesIO(b'{"message":"Resource not accessible by integration"}'))
+        with patch.object(discovery, "get", side_effect=[error, (b'[]', {})]) as fetch:
+            self.assertEqual(discovery.public_advisory_page("https://api.github.com/example"), (b'[]', {}))
+        self.assertEqual([call.kwargs["authenticated"] for call in fetch.call_args_list], [True, False])
+
+    def test_rate_limit_is_not_hidden_by_anonymous_retry(self):
+        for headers, message in (({"X-RateLimit-Remaining": "0"}, "API rate limit exceeded"),
+                                 ({}, "You have exceeded a secondary rate limit")):
+            error = urllib.error.HTTPError("https://api.github.com/example", 403, "Forbidden", headers,
+                        io.BytesIO(json.dumps({"message": message}).encode()))
+            with patch.object(discovery, "get", side_effect=error) as fetch:
+                with self.assertRaises(urllib.error.HTTPError):
+                    discovery.public_advisory_page("https://api.github.com/example")
+            self.assertEqual(fetch.call_count, 1)
+
+    def test_opc_tree_uses_authenticated_quota_and_raw_document_is_anonymous(self):
+        replies = [b'{"full_name":"OPCFoundation/OPC-SecurityAdvisories","private":false}',
+                   json.dumps({"truncated": False, "tree": [{"type": "blob", "path": OPC_PATH}]}).encode(),
+                   json.dumps(opc_record()).encode()]
+        with patch.object(discovery, "get", side_effect=replies) as fetch:
+            entries = list(discovery.discover_opc())
+        self.assertEqual(len(entries), 1)
+        self.assertEqual([call.kwargs["authenticated"] for call in fetch.call_args_list], [True, True, False])
 
     def test_opc_gcve_requires_final_public_direct_credit(self):
         self.assertEqual(discovery.opc_entries(opc_record(), OPC_PATH)[0]["id"], "GCVE-105-2026-011")
