@@ -96,7 +96,7 @@
         "summary": "Improper cryptographic signature verification of update packages."
       }
     ],
-    "verified_at": "2026-12-05"
+    "verified_at": "2026-12-06"
   },
   "cisa_ics": {
     "entries": [
@@ -125,7 +125,7 @@
     "source_url": "https://github.com/cisagov/CSAF",
     "source_revision": "e0cb4058c4d9702bf9530ece81da208e39eb1ded",
     "scanned_documents": 3708,
-    "verified_at": "2026-12-05"
+    "verified_at": "2026-12-06"
   },
   "advisory_sources": {
     "github_repositories": [
@@ -157,7 +157,7 @@
   },
   "merged_prs": {
     "count": 33,
-    "verified_at": "2026-12-05",
+    "verified_at": "2026-12-06",
     "url": "https://github.com/search?q=is%3Apr+author%3Aibondarenko1+is%3Amerged+-user%3Aibondarenko1+is%3Apublic&type=pullrequests",
     "entries": [
       {
@@ -396,45 +396,45 @@
   "collection_status": {
     "merged_prs": {
       "status": "ok",
-      "last_attempt": "2026-12-05T15:45:02Z",
-      "last_success": "2026-12-05T15:45:02Z"
+      "last_attempt": "2026-12-06T15:46:35Z",
+      "last_success": "2026-12-06T15:46:35Z"
     },
     "cisa_ics": {
       "status": "ok",
-      "last_attempt": "2026-12-05T15:45:02Z",
-      "last_success": "2026-12-05T15:45:02Z"
+      "last_attempt": "2026-12-06T15:46:35Z",
+      "last_success": "2026-12-06T15:46:35Z"
     },
     "cve_list": {
       "status": "ok",
-      "last_attempt": "2026-12-05T15:45:02Z",
-      "last_success": "2026-12-05T15:45:02Z"
+      "last_attempt": "2026-12-06T15:46:35Z",
+      "last_success": "2026-12-06T15:46:35Z"
     },
     "vendor_advisories": {
       "status": "ok",
-      "last_attempt": "2026-12-05T15:45:02Z",
-      "last_success": "2026-12-05T15:45:02Z"
+      "last_attempt": "2026-12-06T15:46:35Z",
+      "last_success": "2026-12-06T15:46:35Z"
     },
     "global_advisories": {
       "status": "ok",
-      "last_attempt": "2026-12-05T15:45:02Z",
-      "last_success": "2026-12-05T15:45:02Z"
+      "last_attempt": "2026-12-06T15:46:35Z",
+      "last_success": "2026-12-06T15:46:35Z"
     },
     "teltonika": {
       "status": "ok",
-      "last_attempt": "2026-12-05T15:45:02Z",
-      "last_success": "2026-12-05T15:45:02Z"
+      "last_attempt": "2026-12-06T15:46:35Z",
+      "last_success": "2026-12-06T15:46:35Z"
     }
   },
   "discovery": {
     "cve_list": {
-      "completed_through": "2026-12-04",
-      "scanned_from": "2026-12-02"
+      "completed_through": "2026-12-05",
+      "scanned_from": "2026-12-03"
     },
     "global_advisories": {
-      "completed_through": "2026-12-05",
-      "verified_at": "2026-12-05",
-      "scan_started_at": "2026-12-01",
-      "scanned_records": 4551,
+      "completed_through": "2026-12-06",
+      "verified_at": "2026-12-06",
+      "scan_started_at": "2026-12-02",
+      "scanned_records": 3861,
       "source_url": "https://api.github.com/advisories"
     }
   }
