@@ -96,7 +96,7 @@
         "summary": "Improper cryptographic signature verification of update packages."
       }
     ],
-    "verified_at": "2026-12-06"
+    "verified_at": "2026-12-07"
   },
   "cisa_ics": {
     "entries": [
@@ -105,27 +105,27 @@
         "product": "Lantronix G520 Series Cellular Gateway",
         "published_at": "2026-09-29",
         "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-272-01",
-        "credit_source": "https://github.com/cisagov/CSAF/blob/e0cb4058c4d9702bf9530ece81da208e39eb1ded/csaf_files/OT/white/2026/icsa-26-272-01.json"
+        "credit_source": "https://github.com/cisagov/CSAF/blob/5ffeceb86b758d37727c20b11194071df84c90d0/csaf_files/OT/white/2026/icsa-26-272-01.json"
       },
       {
         "advisory": "ICSA-26-293-03",
         "product": "Moxa AIG-302 ThingsPro Edge",
         "published_at": "2026-10-20",
         "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-293-03",
-        "credit_source": "https://github.com/cisagov/CSAF/blob/e0cb4058c4d9702bf9530ece81da208e39eb1ded/csaf_files/OT/white/2026/icsa-26-293-03.json"
+        "credit_source": "https://github.com/cisagov/CSAF/blob/5ffeceb86b758d37727c20b11194071df84c90d0/csaf_files/OT/white/2026/icsa-26-293-03.json"
       },
       {
         "advisory": "ICSA-26-335-01",
         "product": "WAGO OS Linux",
         "published_at": "2026-12-01",
         "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-335-01",
-        "credit_source": "https://github.com/cisagov/CSAF/blob/e0cb4058c4d9702bf9530ece81da208e39eb1ded/csaf_files/OT/white/2026/icsa-26-335-01.json"
+        "credit_source": "https://github.com/cisagov/CSAF/blob/5ffeceb86b758d37727c20b11194071df84c90d0/csaf_files/OT/white/2026/icsa-26-335-01.json"
       }
     ],
     "source_url": "https://github.com/cisagov/CSAF",
-    "source_revision": "e0cb4058c4d9702bf9530ece81da208e39eb1ded",
+    "source_revision": "5ffeceb86b758d37727c20b11194071df84c90d0",
     "scanned_documents": 3708,
-    "verified_at": "2026-12-06"
+    "verified_at": "2026-12-07"
   },
   "advisory_sources": {
     "github_repositories": [
@@ -157,7 +157,7 @@
   },
   "merged_prs": {
     "count": 33,
-    "verified_at": "2026-12-06",
+    "verified_at": "2026-12-07",
     "url": "https://github.com/search?q=is%3Apr+author%3Aibondarenko1+is%3Amerged+-user%3Aibondarenko1+is%3Apublic&type=pullrequests",
     "entries": [
       {
@@ -396,45 +396,45 @@
   "collection_status": {
     "merged_prs": {
       "status": "ok",
-      "last_attempt": "2026-12-06T15:46:35Z",
-      "last_success": "2026-12-06T15:46:35Z"
+      "last_attempt": "2026-12-07T19:52:41Z",
+      "last_success": "2026-12-07T19:52:41Z"
     },
     "cisa_ics": {
       "status": "ok",
-      "last_attempt": "2026-12-06T15:46:35Z",
-      "last_success": "2026-12-06T15:46:35Z"
+      "last_attempt": "2026-12-07T19:52:41Z",
+      "last_success": "2026-12-07T19:52:41Z"
     },
     "cve_list": {
       "status": "ok",
-      "last_attempt": "2026-12-06T15:46:35Z",
-      "last_success": "2026-12-06T15:46:35Z"
+      "last_attempt": "2026-12-07T19:52:41Z",
+      "last_success": "2026-12-07T19:52:41Z"
     },
     "vendor_advisories": {
       "status": "ok",
-      "last_attempt": "2026-12-06T15:46:35Z",
-      "last_success": "2026-12-06T15:46:35Z"
+      "last_attempt": "2026-12-07T19:52:41Z",
+      "last_success": "2026-12-07T19:52:41Z"
     },
     "global_advisories": {
       "status": "ok",
-      "last_attempt": "2026-12-06T15:46:35Z",
-      "last_success": "2026-12-06T15:46:35Z"
+      "last_attempt": "2026-12-07T19:52:41Z",
+      "last_success": "2026-12-07T19:52:41Z"
     },
     "teltonika": {
       "status": "ok",
-      "last_attempt": "2026-12-06T15:46:35Z",
-      "last_success": "2026-12-06T15:46:35Z"
+      "last_attempt": "2026-12-07T19:52:41Z",
+      "last_success": "2026-12-07T19:52:41Z"
     }
   },
   "discovery": {
     "cve_list": {
-      "completed_through": "2026-12-05",
-      "scanned_from": "2026-12-03"
+      "completed_through": "2026-12-06",
+      "scanned_from": "2026-12-04"
     },
     "global_advisories": {
-      "completed_through": "2026-12-06",
-      "verified_at": "2026-12-06",
-      "scan_started_at": "2026-12-02",
-      "scanned_records": 3861,
+      "completed_through": "2026-12-07",
+      "verified_at": "2026-12-07",
+      "scan_started_at": "2026-12-03",
+      "scanned_records": 3715,
       "source_url": "https://api.github.com/advisories"
     }
   }
