@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="520" height="286" viewBox="0 0 520 286" role="img" aria-labelledby="metric-02-title metric-02-desc">
-  <title id="metric-02-title">33 merged pull requests</title>
-  <desc id="metric-02-desc">33 distinct merged pull requests in the public contribution registry. Follow the image link for the individual contributions.</desc>
+  <title id="metric-02-title">34 merged pull requests</title>
+  <desc id="metric-02-desc">34 distinct merged pull requests in the public contribution registry. Follow the image link for the individual contributions.</desc>
   <rect width="520" height="286" fill="#050506"/>
   <rect x="0.5" y="0.5" width="519" height="285" fill="none" stroke="#ECE7DE" stroke-opacity="0.14"/>
   <path d="M32 57.5H488" fill="none" stroke="#ECE7DE" stroke-opacity="0.14"/>
@@ -8,7 +8,7 @@
     <text x="32" y="37" fill="#7FD6E2">UPSTREAM WORK</text>
     <text x="488" y="37" fill="#9C9B98" text-anchor="end">02</text>
   </g>
-  <text x="29" y="190" fill="#ECE7DE" font-family="'Instrument Serif', Georgia, 'Times New Roman', serif" font-size="136" letter-spacing="-3">33</text>
+  <text x="29" y="190" fill="#ECE7DE" font-family="'Instrument Serif', Georgia, 'Times New Roman', serif" font-size="136" letter-spacing="-3">34</text>
   <text x="32" y="244" fill="#ECE7DE" font-family="'Instrument Serif', Georgia, 'Times New Roman', serif" font-size="29">Merged PRs</text>
   <path d="M466 240L486 220M470 220H486V236" fill="none" stroke="#7FD6E2" stroke-width="1.5"/>
 </svg>
