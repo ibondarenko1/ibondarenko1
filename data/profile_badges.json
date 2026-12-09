@@ -96,7 +96,7 @@
         "summary": "Improper cryptographic signature verification of update packages."
       }
     ],
-    "verified_at": "2026-12-08"
+    "verified_at": "2026-12-09"
   },
   "cisa_ics": {
     "entries": [
@@ -105,27 +105,27 @@
         "product": "Lantronix G520 Series Cellular Gateway",
         "published_at": "2026-09-29",
         "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-272-01",
-        "credit_source": "https://github.com/cisagov/CSAF/blob/3969dc434a1224978627da9e898eb5864407f076/csaf_files/OT/white/2026/icsa-26-272-01.json"
+        "credit_source": "https://github.com/cisagov/CSAF/blob/aecdcbbda104cc9b15774b6e2c7958c76fed5502/csaf_files/OT/white/2026/icsa-26-272-01.json"
       },
       {
         "advisory": "ICSA-26-293-03",
         "product": "Moxa AIG-302 ThingsPro Edge",
         "published_at": "2026-10-20",
         "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-293-03",
-        "credit_source": "https://github.com/cisagov/CSAF/blob/3969dc434a1224978627da9e898eb5864407f076/csaf_files/OT/white/2026/icsa-26-293-03.json"
+        "credit_source": "https://github.com/cisagov/CSAF/blob/aecdcbbda104cc9b15774b6e2c7958c76fed5502/csaf_files/OT/white/2026/icsa-26-293-03.json"
       },
       {
         "advisory": "ICSA-26-335-01",
         "product": "WAGO OS Linux",
         "published_at": "2026-12-01",
         "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-335-01",
-        "credit_source": "https://github.com/cisagov/CSAF/blob/3969dc434a1224978627da9e898eb5864407f076/csaf_files/OT/white/2026/icsa-26-335-01.json"
+        "credit_source": "https://github.com/cisagov/CSAF/blob/aecdcbbda104cc9b15774b6e2c7958c76fed5502/csaf_files/OT/white/2026/icsa-26-335-01.json"
       }
     ],
     "source_url": "https://github.com/cisagov/CSAF",
-    "source_revision": "3969dc434a1224978627da9e898eb5864407f076",
+    "source_revision": "aecdcbbda104cc9b15774b6e2c7958c76fed5502",
     "scanned_documents": 3717,
-    "verified_at": "2026-12-08"
+    "verified_at": "2026-12-09"
   },
   "advisory_sources": {
     "github_repositories": [
@@ -156,10 +156,17 @@
     ]
   },
   "merged_prs": {
-    "count": 34,
-    "verified_at": "2026-12-08",
+    "count": 35,
+    "verified_at": "2026-12-09",
     "url": "https://github.com/search?q=is%3Apr+author%3Aibondarenko1+is%3Amerged+-user%3Aibondarenko1+is%3Apublic&type=pullrequests",
     "entries": [
+      {
+        "repository": "triton-inference-server/server",
+        "title": "fix(openai-frontend): use hmac.compare_digest for restriction header value",
+        "url": "https://github.com/triton-inference-server/server/pull/8788",
+        "merged_at": "2026-12-09T18:18:13Z",
+        "workflow_experiment": false
+      },
       {
         "repository": "triton-inference-server/server",
         "title": "test: Run OpenAI middleware checks without a Triton backend",
@@ -403,45 +410,45 @@
   "collection_status": {
     "merged_prs": {
       "status": "ok",
-      "last_attempt": "2026-12-08T18:43:25Z",
-      "last_success": "2026-12-08T18:43:25Z"
+      "last_attempt": "2026-12-09T21:18:09Z",
+      "last_success": "2026-12-09T21:18:09Z"
     },
     "cisa_ics": {
       "status": "ok",
-      "last_attempt": "2026-12-08T18:43:25Z",
-      "last_success": "2026-12-08T18:43:25Z"
+      "last_attempt": "2026-12-09T21:18:09Z",
+      "last_success": "2026-12-09T21:18:09Z"
     },
     "cve_list": {
       "status": "ok",
-      "last_attempt": "2026-12-08T18:43:25Z",
-      "last_success": "2026-12-08T18:43:25Z"
+      "last_attempt": "2026-12-09T21:18:09Z",
+      "last_success": "2026-12-09T21:18:09Z"
     },
     "vendor_advisories": {
       "status": "ok",
-      "last_attempt": "2026-12-08T18:43:25Z",
-      "last_success": "2026-12-08T18:43:25Z"
+      "last_attempt": "2026-12-09T21:18:09Z",
+      "last_success": "2026-12-09T21:18:09Z"
     },
     "global_advisories": {
       "status": "ok",
-      "last_attempt": "2026-12-08T18:43:25Z",
-      "last_success": "2026-12-08T18:43:25Z"
+      "last_attempt": "2026-12-09T21:18:09Z",
+      "last_success": "2026-12-09T21:18:09Z"
     },
     "teltonika": {
       "status": "ok",
-      "last_attempt": "2026-12-08T18:43:25Z",
-      "last_success": "2026-12-08T18:43:25Z"
+      "last_attempt": "2026-12-09T21:18:09Z",
+      "last_success": "2026-12-09T21:18:09Z"
     }
   },
   "discovery": {
     "cve_list": {
-      "completed_through": "2026-12-07",
-      "scanned_from": "2026-12-05"
+      "completed_through": "2026-12-08",
+      "scanned_from": "2026-12-06"
     },
     "global_advisories": {
-      "completed_through": "2026-12-08",
-      "verified_at": "2026-12-08",
-      "scan_started_at": "2026-12-04",
-      "scanned_records": 5160,
+      "completed_through": "2026-12-09",
+      "verified_at": "2026-12-09",
+      "scan_started_at": "2026-12-05",
+      "scanned_records": 4790,
       "source_url": "https://api.github.com/advisories"
     }
   }
