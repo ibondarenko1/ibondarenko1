@@ -33,6 +33,7 @@ Public advisories acknowledging my research.
 
 - [GCVE-105-2026-011](https://github.com/OPCFoundation/OPC-SecurityAdvisories/blob/latest/csaf/2026/011/README.md) · **OPC UA .NET Standard Stack**: A sessionless Call can read a Machinery result file handle that belongs to another session. Published 2026-11-13.
 - [GHSA-28j3-9x3h-556f](https://github.com/BerriAI/litellm/security/advisories/GHSA-28j3-9x3h-556f) · **LiteLLM**: Unauthenticated public MCP hub exposed registered server metadata and internal target URLs. Fixed in 1.89.0. Published 2026-11-23.
+- [GHSA-cpx9-crmp-wxv5](https://github.com/vllm-project/vllm/security/advisories/GHSA-cpx9-crmp-wxv5) · **vllm**: Rust frontend unlimited multimodal default permits request-controlled pre-inference OOM Published 2026-12-11.
 <!-- ADVISORY_LIST:END -->
 
 <!-- CISA_LIST:START -->
@@ -52,7 +53,7 @@ Researcher credit in 3 published CISA ICS advisories.
 
 36 merged pull requests authored by ibondarenko1 outside personal repositories. Includes code, tests, documentation, detection queries, resource entries, and workflow experiments. Company workflow experiments are labelled below.
 
-[Source query](https://github.com/search?q=is%3Apr+author%3Aibondarenko1+is%3Amerged+-user%3Aibondarenko1+is%3Apublic&type=pullrequests). Verified 2026-12-10.
+[Source query](https://github.com/search?q=is%3Apr+author%3Aibondarenko1+is%3Amerged+-user%3Aibondarenko1+is%3Apublic&type=pullrequests). Verified 2026-12-11.
 
 | Pull request | Contribution | Merged |
 | --- | --- | --- |
@@ -101,12 +102,12 @@ Counts refresh daily from public sources. CVEs require a published record and re
 
 | Source | Last successful check (UTC) | Latest attempt |
 | --- | --- | --- |
-| Public merged pull requests | 2026-12-10T23:01:50Z | Successful |
-| CISA ICS advisories | 2026-12-10T23:01:50Z | Successful |
-| CVE List credits and publication state | 2026-12-10T23:01:50Z | Successful |
-| Repository advisories and OPC Foundation | 2026-12-10T23:01:50Z | Successful |
-| Global GitHub advisories | 2026-12-10T23:01:50Z | Successful |
-| Teltonika Security Centre | 2026-12-10T23:01:50Z | Successful |
+| Public merged pull requests | 2026-12-11T23:42:40Z | Successful |
+| CISA ICS advisories | 2026-12-11T23:42:40Z | Successful |
+| CVE List credits and publication state | 2026-12-11T23:42:40Z | Successful |
+| Repository advisories and OPC Foundation | 2026-12-11T23:42:40Z | Successful |
+| Global GitHub advisories | 2026-12-11T23:42:40Z | Successful |
+| Teltonika Security Centre | 2026-12-11T23:42:40Z | Successful |
 
 [Workflow runs](https://github.com/ibondarenko1/ibondarenko1/actions/workflows/update-readme.yml) · [Source registry](data/profile_badges.json). Source failures retain the last verified data and make the workflow fail visibly.
 

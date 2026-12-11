@@ -11,7 +11,7 @@ I investigate authorization, isolation, and input-handling flaws in software. My
   <a href="RESEARCH.md#cisa-ics-advisories"><img src="assets/profile/metric-cisa.svg" width="260" alt="3 published CISA ICS advisories"></a>
 </p>
 
-<p align="center"><a href="RESEARCH.md#automatic-updates">Updated 2026-12-10</a></p>
+<p align="center"><a href="RESEARCH.md#automatic-updates">Updated 2026-12-11</a></p>
 <!-- PROFILE_EVIDENCE:END -->
 
 <p align="center">
