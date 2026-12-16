@@ -41,11 +41,13 @@ I investigate authorization, isolation, and input-handling flaws in software. My
 | [vLLM](https://github.com/advisories/GHSA-4hhp-h66f-j5j7) | Multimodal media retrieval bypass allowed SSRF and local-file access. Contributed the [MediaConnector fix](https://github.com/vllm-project/vllm/pull/43117). |
 | [LMDeploy](https://github.com/advisories/GHSA-9xq9-36w5-q796) | Unsafe remote-code trust during model initialization. Published advisory credits the research. |
 
+**Research note:** [Google Genkit provider configuration](https://ibondarenko.com/research/google-genkit-provider-boundary/) - my account of a security report recognized by the Google Cloud Vulnerability Reward Program.
+
 ## Open-source engineering
 
 - **gVisor:** Fixed a [shared-memory ThreadID race](https://github.com/gvisor/gvisor/pull/12927), tightened [TCP reset validation](https://github.com/gvisor/gvisor/pull/13165), and bounded [filesystem protocol responses](https://github.com/gvisor/gvisor/pull/13243).
 - **Swift Package Manager:** [Rejected extracted archives](https://github.com/swiftlang/swift-package-manager/pull/10001) with symlinks that escape the destination directory.
-- **Tink:** [Rejected duplicate JSON keys in JWK Sets](https://github.com/tink-crypto/tink-py/pull/76). Built [Tink Cross-Port Fuzz](https://github.com/ibondarenko1/tink-cross-port-fuzz) to compare behavior across language implementations.
+- **Tink:** Used [Tink Cross-Port Fuzz](https://github.com/ibondarenko1/tink-cross-port-fuzz) to confirm that Tink's Python parser accepted duplicate JSON keys that its Go, Java, and C++ parsers rejected. Google's Patch Rewards Program recognized the [fix](https://github.com/tink-crypto/tink-py/pull/76).
 - **Google Bumble:** Added [protocol-input validation](https://github.com/google/bumble/pull/912), [SDP recursion bounds](https://github.com/google/bumble/pull/914), and [truncated-PDU handling](https://github.com/google/bumble/pull/918) to prevent crashes.
 - **InterUSS DSS:** [Enforced request-level authorization scopes](https://github.com/interuss/dss/pull/1788) for subscription notifications.
 - **Microsoft Sentinel:** Contributed a [KQL hunting query](https://github.com/Azure/Azure-Sentinel/pull/14340) for raw IP addresses used as URL domains.
