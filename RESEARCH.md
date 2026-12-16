@@ -15,6 +15,9 @@ Published CVEs with public researcher credit. Listed roles follow the source adv
 - [CVE-2026-110022](https://www.certvde.com/en/advisories/VDE-2026-121/) · **Phoenix Contact PLCnext Engineer**: Plugin signature-validation bypass allowing an unsigned replacement DLL to be loaded.
 - [CVE-2026-110935](https://www.certvde.com/en/advisories/VDE-2026-121/) · **Phoenix Contact PLCnext Engineer**: Path traversal during plugin extraction allowing writes outside the plugin repository.
 - [CVE-2026-118628](https://github.com/mlflow/mlflow/security/advisories/GHSA-mr9f-g8qf-4w4j) · **MLflow**: SSRF through client-supplied artifact locations and model version sources. Credit: reporter.
+- [CVE-2026-127222](https://github.com/sgl-project/sglang/security/advisories/GHSA-g9rw-rvrw-h747) · **SGLang**: `/load_lora_adapter_from_tensors` does not require the admin API key (CVE-2026-127222) Credit: reporter.
+- [CVE-2026-147683](https://www.cve.org/CVERecord?id=CVE-2026-147683) · **LiteLLM**: Unauthenticated public MCP hub exposed registered server metadata and internal target URLs. Fixed in 1.89.0. Credit: reporter.
+- [CVE-2026-15976](https://github.com/sgl-project/sglang/security/advisories/GHSA-f4vj-wx52-xw47) · **SGLang**: Unsafe `torch.load` fallback for legacy .tar checkpoints allows code execution (CVE-2026-15976) Credit: reporter.
 - [CVE-2026-46517](https://github.com/advisories/GHSA-9xq9-36w5-q796) · **LMDeploy**: Unsafe remote-code trust during model initialization.
 - [CVE-2026-64849](https://github.com/advisories/GHSA-7gwp-5pfp-969j) · **MLflow**: Unauthenticated webhook SSRF via redirects and DNS rebinding.
 - [CVE-2026-73560](https://github.com/advisories/GHSA-4hhp-h66f-j5j7) · **vLLM**: Multimodal media retrieval bypass enabling SSRF and local-file access.
@@ -32,8 +35,18 @@ Published CVEs with public researcher credit. Listed roles follow the source adv
 Public advisories acknowledging my research.
 
 - [GCVE-105-2026-011](https://github.com/OPCFoundation/OPC-SecurityAdvisories/blob/latest/csaf/2026/011/README.md) · **OPC UA .NET Standard Stack**: A sessionless Call can read a Machinery result file handle that belongs to another session. Published 2026-11-13.
-- [GHSA-28j3-9x3h-556f](https://github.com/BerriAI/litellm/security/advisories/GHSA-28j3-9x3h-556f) · **LiteLLM**: Unauthenticated public MCP hub exposed registered server metadata and internal target URLs. Fixed in 1.89.0. Published 2026-11-23.
+- [GHSA-28j3-9x3h-556f](https://github.com/BerriAI/litellm/security/advisories/GHSA-28j3-9x3h-556f) · **LiteLLM**: Unauthenticated public MCP hub exposed registered server metadata and internal target URLs. Fixed in 1.89.0. Published 2026-11-23. Associated CVE: CVE-2026-147683.
+- [GHSA-2hx5-m3v3-pw7j](https://github.com/ogx-ai/ogx/security/advisories/GHSA-2hx5-m3v3-pw7j) · **ogx-client**: Missing OAuth state validation and unvalidated authorization URL in the client SDK's MCP OAuth helper Published 2026-11-27.
+- [GHSA-3gr4-w387-f3cw](https://github.com/ogx-ai/ogx/security/advisories/GHSA-3gr4-w387-f3cw) · **ogx**: Server-side request forgery (SSRF) in multiple server-side URL-fetch paths Published 2026-11-27.
+- [GHSA-5vjm-845q-jq84](https://github.com/mz-automation/libiec61850/security/advisories/GHSA-5vjm-845q-jq84) · **mz-automation/libiec61850**: MMS server: alternate array range access write authorization bypass Published 2026-10-21.
+- [GHSA-757c-7hjp-vhrw](https://github.com/ogx-ai/ogx/security/advisories/GHSA-757c-7hjp-vhrw) · **ogx**: SQL injection via unvalidated metadata filter key in the sqlite_vec vector store provider Published 2026-11-27.
 - [GHSA-cpx9-crmp-wxv5](https://github.com/vllm-project/vllm/security/advisories/GHSA-cpx9-crmp-wxv5) · **vllm**: Rust frontend unlimited multimodal default permits request-controlled pre-inference OOM Published 2026-12-11.
+- [GHSA-j3hp-qm6f-4p4x](https://github.com/ogx-ai/ogx/security/advisories/GHSA-j3hp-qm6f-4p4x) · **ogx**: JWT algorithm confusion in the OAuth2 authentication provider (algorithm read from unverified token header) Published 2026-11-27.
+- [GHSA-m3mw-mwm8-g846](https://github.com/bacnet-stack/bacnet-stack/security/advisories/GHSA-m3mw-mwm8-g846) · **bacnet-stack**: BACnet confirmed response source is not bound to the pending TSM transaction Published 2026-11-04.
+- [GHSA-m88c-hff9-6gw3](https://github.com/clidey/whodb/security/advisories/GHSA-m88c-hff9-6gw3) · **github.com/clidey/whodb**: MCP server read-only / safe mode can be bypassed to perform arbitrary writes (data-modifying CTE and EXPLAIN ANALYZE) Published 2026-09-25.
+- [GHSA-vfxx-jpg9-gqcp](https://github.com/tier4/nebula/security/advisories/GHSA-vfxx-jpg9-gqcp) · **tier4/nebula**: Out-of-bounds read in Continental ARS548 object-list decoder caused by inconsistent UDP payload/PDU length validation Published 2026-11-11.
+- [GHSA-vx4x-38rc-27w8](https://github.com/eProsima/Fast-DDS/security/advisories/GHSA-vx4x-38rc-27w8) · **eProsima Fast DDS**: RFC2253 subject collision allows an unlisted participant to inherit another identity's DDS permissions Published 2026-11-30.
+- [GHSA-w7q8-pwxq-6gvh](https://github.com/OpenEMS/openems/security/advisories/GHSA-w7q8-pwxq-6gvh) · **io.openems.backend.edge.manager**: Unauthenticated peer connections in OpenEMS Backend Edge.Manager disclose all Edge API keys and accept edge-attributed state changes Published 2026-12-03.
 <!-- ADVISORY_LIST:END -->
 
 <!-- CISA_LIST:START -->

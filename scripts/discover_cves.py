@@ -16,6 +16,7 @@ from profile_store import read, write
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MANIFEST = os.path.join(ROOT, "data", "profile_badges.json")
 RELEASES = "https://api.github.com/repos/CVEProject/cvelistV5/releases"
+GITHUB_LOGIN = "ibondarenko1"
 IDENTITY = re.compile(r"^Ievgen(?:\s+\(Jack\))?\s+Bondarenko$", re.I)
 CISA_CREDIT = re.compile(
     r"^Ievgen(?:\s+\(Jack\))?\s+Bondarenko reported (?:this vulnerability|these vulnerabilities) to CISA\.$",
@@ -75,7 +76,8 @@ def credit_role(record):
             name = credit.get("value", "").strip()
             role = credit.get("type", "").lower()
             if role in {"finder", "reporter"} and (
-                    IDENTITY.fullmatch(name) or CISA_CREDIT.fullmatch(name)):
+                    IDENTITY.fullmatch(name) or CISA_CREDIT.fullmatch(name)
+                    or name.lower() in {GITHUB_LOGIN, "@" + GITHUB_LOGIN}):
                 return role
     return None
 

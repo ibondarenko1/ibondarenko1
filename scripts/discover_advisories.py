@@ -12,9 +12,8 @@ import urllib.error
 from pathlib import PurePosixPath
 from urllib.parse import parse_qs, urlsplit
 
-from discover_cves import CVE, IDENTITY, MANIFEST, get
+from discover_cves import CVE, GITHUB_LOGIN, IDENTITY, MANIFEST, get
 
-USER = "ibondarenko1"
 GHSA = re.compile(r"^GHSA-[23456789cfghjmpqrvwx]{4}(?:-[23456789cfghjmpqrvwx]{4}){2}$")
 GCVE = re.compile(r"^GCVE-\d+-\d{4}-\d+$")
 OPC_REPO = "OPCFoundation/OPC-SecurityAdvisories"
@@ -97,8 +96,8 @@ def github_entry(advisory, repository):
     if (advisory.get("state") != "published"
             or not advisory.get("published_at") or advisory.get("withdrawn_at")):
         return None
-    role = next((credit.get("type") for credit in advisory.get("credits_detailed", [])
-                 if credit.get("user", {}).get("login", "").lower() == USER
+    role = next((credit.get("type") for credit in advisory.get("credits_detailed") or []
+                 if ((credit.get("user") or {}).get("login") or "").lower() == GITHUB_LOGIN
                  and credit.get("state") == "accepted"
                  and credit.get("type") in {"finder", "reporter"}), None)
     if role is None:

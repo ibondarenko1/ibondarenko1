@@ -6,7 +6,7 @@ I investigate authorization, isolation, and input-handling flaws in software. My
 
 <!-- PROFILE_EVIDENCE:START -->
 <p align="center">
-  <a href="RESEARCH.md#published-cves"><img src="assets/profile/metric-cves.svg" width="260" alt="15 published CVEs"></a>
+  <a href="RESEARCH.md#published-cves"><img src="assets/profile/metric-cves.svg" width="260" alt="18 published CVEs"></a>
   <a href="RESEARCH.md#merged-pull-requests"><img src="assets/profile/metric-prs.svg" width="260" alt="36 merged pull requests"></a>
   <a href="RESEARCH.md#cisa-ics-advisories"><img src="assets/profile/metric-cisa.svg" width="260" alt="3 published CISA ICS advisories"></a>
 </p>

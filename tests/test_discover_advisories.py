@@ -44,6 +44,12 @@ OPC_PATH = "csaf/2026/011/gcve-105-2026-011.json"
 
 
 class DiscoverAdvisoriesTests(unittest.TestCase):
+    def test_unavailable_account_does_not_hide_a_later_accepted_credit(self):
+        record = github_record()
+        record["credits_detailed"].insert(0, {"type": "reporter", "user": None})
+        entry = discovery.github_entry(record, "mlflow/mlflow")
+        self.assertEqual(entry["credit"], "reporter")
+
     def test_mlflow_reporter_credit_is_preserved(self):
         entry = discovery.github_entry(github_record(), "mlflow/mlflow")
         self.assertEqual(entry["cve"], "CVE-2026-118628")

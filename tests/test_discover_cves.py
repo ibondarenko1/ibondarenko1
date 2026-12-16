@@ -31,6 +31,15 @@ def archive(*records):
 
 
 class DiscoverCvesTests(unittest.TestCase):
+    def test_exact_github_credit_in_public_cna_records(self):
+        for role, login in (("reporter", "ibondarenko1"), ("finder", "@IBondarenko1")):
+            item = record(credit_type=role, name=login)
+            self.assertEqual(discover_cves.credit_role(item), role)
+        for other in ("ibondarenko10", "via ibondarenko1", "ibondarenko1@example.com"):
+            self.assertIsNone(discover_cves.credit_role(record(name=other)))
+        self.assertFalse(discover_cves.credited(record(name="ibondarenko1", state="REJECTED")))
+        self.assertFalse(discover_cves.credited(record(name="ibondarenko1", credit_type="other")))
+
     def test_credited_requires_published_structured_finder_or_reporter_credit(self):
         self.assertTrue(discover_cves.credited(record()))
         self.assertFalse(discover_cves.credited(record(state="REJECTED")))

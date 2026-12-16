@@ -75,6 +75,13 @@ class GlobalAdvisoryTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 discovery.global_entry(data, NOW)
 
+    def test_missing_credit_identity_does_not_break_a_batch(self):
+        data = record()
+        data["credits"].insert(0, {"user": None, "type": "reporter"})
+        self.assertIsNotNone(discovery.global_entry(data, NOW))
+        data["credits"] = None
+        self.assertIsNone(discovery.global_entry(data, NOW))
+
     def test_follows_all_pages_and_preserves_public_filters(self):
         responses = [(json.dumps([record()]).encode(), {"Link": '<' + next_url() + '>; rel="next"'}),
                      (b'[]', {})]

@@ -13,8 +13,8 @@ import re
 import tempfile
 from urllib.parse import parse_qs, urlencode, urlsplit
 
-from discover_advisories import GHSA, USER, merge_entries, published_cve
-from discover_cves import CVE, MANIFEST, get
+from discover_advisories import GHSA, merge_entries, published_cve
+from discover_cves import CVE, GITHUB_LOGIN, MANIFEST, get
 
 ENDPOINT = "https://api.github.com/advisories"
 OVERLAP_DAYS = 3
@@ -26,8 +26,8 @@ def global_entry(record, now):
             or record.get("state", "published") != "published"
             or not record.get("published_at") or record.get("withdrawn_at")):
         return None
-    role = next((credit.get("type") for credit in record.get("credits", [])
-                 if credit.get("user", {}).get("login", "").lower() == USER
+    role = next((credit.get("type") for credit in record.get("credits") or []
+                 if ((credit.get("user") or {}).get("login") or "").lower() == GITHUB_LOGIN
                  and credit.get("type") in {"finder", "reporter"}), None)
     if role is None:
         return None

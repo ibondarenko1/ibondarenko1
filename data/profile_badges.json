@@ -40,6 +40,27 @@
         "id": "CVE-2026-118628"
       },
       {
+        "source": "https://github.com/sgl-project/sglang/security/advisories/GHSA-g9rw-rvrw-h747",
+        "product": "SGLang",
+        "summary": "`/load_lora_adapter_from_tensors` does not require the admin API key (CVE-2026-127222)",
+        "credit": "reporter",
+        "id": "CVE-2026-127222"
+      },
+      {
+        "id": "CVE-2026-147683",
+        "source": "https://www.cve.org/CVERecord?id=CVE-2026-147683",
+        "credit": "reporter",
+        "product": "LiteLLM",
+        "summary": "Unauthenticated public MCP hub exposed registered server metadata and internal target URLs. Fixed in 1.89.0."
+      },
+      {
+        "source": "https://github.com/sgl-project/sglang/security/advisories/GHSA-f4vj-wx52-xw47",
+        "product": "SGLang",
+        "summary": "Unsafe `torch.load` fallback for legacy .tar checkpoints allows code execution (CVE-2026-15976)",
+        "credit": "reporter",
+        "id": "CVE-2026-15976"
+      },
+      {
         "id": "CVE-2026-46517",
         "source": "https://github.com/advisories/GHSA-9xq9-36w5-q796",
         "product": "LMDeploy",
@@ -129,9 +150,18 @@
   },
   "advisory_sources": {
     "github_repositories": [
-      "mlflow/mlflow",
+      "bacnet-stack/bacnet-stack",
       "BerriAI/litellm",
+      "clidey/whodb",
+      "eclipse-ankaios/ankaios",
+      "eProsima/Fast-DDS",
       "InternLM/lmdeploy",
+      "mlflow/mlflow",
+      "mz-automation/libiec61850",
+      "ogx-ai/ogx",
+      "OpenEMS/openems",
+      "sgl-project/sglang",
+      "tier4/nebula",
       "vllm-project/vllm"
     ],
     "opc_foundation_csaf": true
@@ -151,6 +181,39 @@
         "product": "LiteLLM",
         "summary": "Unauthenticated public MCP hub exposed registered server metadata and internal target URLs. Fixed in 1.89.0.",
         "published_at": "2026-11-23",
+        "credit": "reporter",
+        "cve": "CVE-2026-147683"
+      },
+      {
+        "id": "GHSA-2hx5-m3v3-pw7j",
+        "source": "https://github.com/ogx-ai/ogx/security/advisories/GHSA-2hx5-m3v3-pw7j",
+        "product": "ogx-client",
+        "summary": "Missing OAuth state validation and unvalidated authorization URL in the client SDK's MCP OAuth helper",
+        "published_at": "2026-11-27",
+        "credit": "reporter"
+      },
+      {
+        "id": "GHSA-3gr4-w387-f3cw",
+        "source": "https://github.com/ogx-ai/ogx/security/advisories/GHSA-3gr4-w387-f3cw",
+        "product": "ogx",
+        "summary": "Server-side request forgery (SSRF) in multiple server-side URL-fetch paths",
+        "published_at": "2026-11-27",
+        "credit": "reporter"
+      },
+      {
+        "id": "GHSA-5vjm-845q-jq84",
+        "source": "https://github.com/mz-automation/libiec61850/security/advisories/GHSA-5vjm-845q-jq84",
+        "product": "mz-automation/libiec61850",
+        "summary": "MMS server: alternate array range access write authorization bypass",
+        "published_at": "2026-10-21",
+        "credit": "reporter"
+      },
+      {
+        "id": "GHSA-757c-7hjp-vhrw",
+        "source": "https://github.com/ogx-ai/ogx/security/advisories/GHSA-757c-7hjp-vhrw",
+        "product": "ogx",
+        "summary": "SQL injection via unvalidated metadata filter key in the sqlite_vec vector store provider",
+        "published_at": "2026-11-27",
         "credit": "reporter"
       },
       {
@@ -160,6 +223,54 @@
         "summary": "Rust frontend unlimited multimodal default permits request-controlled pre-inference OOM",
         "published_at": "2026-12-11",
         "credit": "reporter"
+      },
+      {
+        "id": "GHSA-j3hp-qm6f-4p4x",
+        "source": "https://github.com/ogx-ai/ogx/security/advisories/GHSA-j3hp-qm6f-4p4x",
+        "product": "ogx",
+        "summary": "JWT algorithm confusion in the OAuth2 authentication provider (algorithm read from unverified token header)",
+        "published_at": "2026-11-27",
+        "credit": "reporter"
+      },
+      {
+        "id": "GHSA-m3mw-mwm8-g846",
+        "source": "https://github.com/bacnet-stack/bacnet-stack/security/advisories/GHSA-m3mw-mwm8-g846",
+        "product": "bacnet-stack",
+        "summary": "BACnet confirmed response source is not bound to the pending TSM transaction",
+        "published_at": "2026-11-04",
+        "credit": "reporter"
+      },
+      {
+        "id": "GHSA-m88c-hff9-6gw3",
+        "source": "https://github.com/clidey/whodb/security/advisories/GHSA-m88c-hff9-6gw3",
+        "product": "github.com/clidey/whodb",
+        "summary": "MCP server read-only / safe mode can be bypassed to perform arbitrary writes (data-modifying CTE and EXPLAIN ANALYZE)",
+        "published_at": "2026-09-25",
+        "credit": "reporter"
+      },
+      {
+        "id": "GHSA-vfxx-jpg9-gqcp",
+        "source": "https://github.com/tier4/nebula/security/advisories/GHSA-vfxx-jpg9-gqcp",
+        "product": "tier4/nebula",
+        "summary": "Out-of-bounds read in Continental ARS548 object-list decoder caused by inconsistent UDP payload/PDU length validation",
+        "published_at": "2026-11-11",
+        "credit": "reporter"
+      },
+      {
+        "id": "GHSA-vx4x-38rc-27w8",
+        "source": "https://github.com/eProsima/Fast-DDS/security/advisories/GHSA-vx4x-38rc-27w8",
+        "product": "eProsima Fast DDS",
+        "summary": "RFC2253 subject collision allows an unlisted participant to inherit another identity's DDS permissions",
+        "published_at": "2026-11-30",
+        "credit": "reporter"
+      },
+      {
+        "id": "GHSA-w7q8-pwxq-6gvh",
+        "source": "https://github.com/OpenEMS/openems/security/advisories/GHSA-w7q8-pwxq-6gvh",
+        "product": "io.openems.backend.edge.manager",
+        "summary": "Unauthenticated peer connections in OpenEMS Backend Edge.Manager disclose all Edge API keys and accept edge-attributed state changes",
+        "published_at": "2026-12-03",
+        "credit": "finder"
       }
     ]
   },
