@@ -425,33 +425,33 @@
   "collection_status": {
     "merged_prs": {
       "status": "ok",
-      "last_attempt": "2026-12-16T02:27:41Z",
-      "last_success": "2026-12-16T02:27:41Z"
+      "last_attempt": "2026-12-16T17:22:58Z",
+      "last_success": "2026-12-16T17:22:58Z"
     },
     "cisa_ics": {
       "status": "ok",
-      "last_attempt": "2026-12-16T02:27:41Z",
-      "last_success": "2026-12-16T02:27:41Z"
+      "last_attempt": "2026-12-16T17:22:58Z",
+      "last_success": "2026-12-16T17:22:58Z"
     },
     "cve_list": {
       "status": "ok",
-      "last_attempt": "2026-12-16T02:27:41Z",
-      "last_success": "2026-12-16T02:27:41Z"
+      "last_attempt": "2026-12-16T17:22:58Z",
+      "last_success": "2026-12-16T17:22:58Z"
     },
     "vendor_advisories": {
       "status": "ok",
-      "last_attempt": "2026-12-16T02:27:41Z",
-      "last_success": "2026-12-16T02:27:41Z"
+      "last_attempt": "2026-12-16T17:22:58Z",
+      "last_success": "2026-12-16T17:22:58Z"
     },
     "global_advisories": {
       "status": "ok",
-      "last_attempt": "2026-12-16T02:27:41Z",
-      "last_success": "2026-12-16T02:27:41Z"
+      "last_attempt": "2026-12-16T17:22:58Z",
+      "last_success": "2026-12-16T17:22:58Z"
     },
     "teltonika": {
       "status": "ok",
-      "last_attempt": "2026-12-16T02:27:41Z",
-      "last_success": "2026-12-16T02:27:41Z"
+      "last_attempt": "2026-12-16T17:22:58Z",
+      "last_success": "2026-12-16T17:22:58Z"
     }
   },
   "discovery": {
@@ -462,8 +462,8 @@
     "global_advisories": {
       "completed_through": "2026-12-16",
       "verified_at": "2026-12-16",
-      "scan_started_at": "2026-12-12",
-      "scanned_records": 2938,
+      "scan_started_at": "2026-12-13",
+      "scanned_records": 2987,
       "source_url": "https://api.github.com/advisories"
     }
   }
