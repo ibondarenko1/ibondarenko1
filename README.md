@@ -64,6 +64,6 @@ I investigate authorization, isolation, and input-handling flaws in software. My
 Windows and Linux security, cloud and identity assessments, and remediation planning against ISO 27001, NIST, and SOC 2 controls.
 
 **Tools:** Python, Go, PowerShell, Linux, Docker, GitHub Actions, Semgrep, CodeQL, Joern.  
-**Certifications:** Microsoft Certified: Security Operations Analyst Associate (SC-200) · CompTIA Security+
+**Certifications:** AWS Certified Security - Specialty (2026–2029) · Microsoft Certified: Security Operations Analyst Associate (SC-200) · CompTIA Security+
 
 Roseville, California · Open to remote vulnerability research and security engineering roles.
