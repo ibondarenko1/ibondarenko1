@@ -64,12 +64,13 @@ Researcher credit in 3 published CISA ICS advisories.
 <!-- PR_LIST:START -->
 ## Merged pull requests
 
-36 merged pull requests authored by ibondarenko1 outside personal repositories. Includes code, tests, documentation, detection queries, resource entries, and workflow experiments. Company workflow experiments are labelled below.
+37 merged pull requests authored by ibondarenko1 outside personal repositories. Includes code, tests, documentation, detection queries, resource entries, and workflow experiments. Company workflow experiments are labelled below.
 
-[Source query](https://github.com/search?q=is%3Apr+author%3Aibondarenko1+is%3Amerged+-user%3Aibondarenko1+is%3Apublic&type=pullrequests). Verified 2026-12-22.
+[Source query](https://github.com/search?q=is%3Apr+author%3Aibondarenko1+is%3Amerged+-user%3Aibondarenko1+is%3Apublic&type=pullrequests). Verified 2026-12-23.
 
 | Pull request | Contribution | Merged |
 | --- | --- | --- |
+| [docker/buildx#4265](https://github.com/docker/buildx/pull/4265) | bake: apply push and load after resolving output overrides | 2026-12-22 |
 | [google/bumble#1044](https://github.com/google/bumble/pull/1044) | fix(a2dp): preserve unsupported standard codec data | 2026-12-10 |
 | [triton-inference-server/server#8788](https://github.com/triton-inference-server/server/pull/8788) | fix(openai-frontend): use hmac.compare\_digest for restriction header value | 2026-12-09 |
 | [triton-inference-server/server#9095](https://github.com/triton-inference-server/server/pull/9095) | test: Run OpenAI middleware checks without a Triton backend | 2026-12-08 |
@@ -115,12 +116,12 @@ Counts refresh daily from public sources. CVEs require a published record and re
 
 | Source | Last successful check (UTC) | Latest attempt |
 | --- | --- | --- |
-| Public merged pull requests | 2026-12-22T14:18:03Z | Successful |
-| CISA ICS advisories | 2026-12-22T14:18:03Z | Successful |
-| CVE List credits and publication state | 2026-12-22T14:18:03Z | Successful |
-| Repository advisories and OPC Foundation | 2026-12-22T14:18:03Z | Successful |
-| Global GitHub advisories | 2026-12-22T14:18:03Z | Successful |
-| Teltonika Security Centre | 2026-12-22T14:18:03Z | Successful |
+| Public merged pull requests | 2026-12-23T13:59:23Z | Successful |
+| CISA ICS advisories | 2026-12-23T13:59:23Z | Successful |
+| CVE List credits and publication state | 2026-12-23T13:59:23Z | Successful |
+| Repository advisories and OPC Foundation | 2026-12-23T13:59:23Z | Successful |
+| Global GitHub advisories | 2026-12-23T13:59:23Z | Successful |
+| Teltonika Security Centre | 2026-12-23T13:59:23Z | Successful |
 
 [Workflow runs](https://github.com/ibondarenko1/ibondarenko1/actions/workflows/update-readme.yml) · [Source registry](data/profile_badges.json). Source failures retain the last verified data and make the workflow fail visibly.
 
