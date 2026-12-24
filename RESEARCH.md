@@ -64,12 +64,18 @@ Researcher credit in 3 published CISA ICS advisories.
 <!-- PR_LIST:START -->
 ## Merged pull requests
 
-37 merged pull requests authored by ibondarenko1 outside personal repositories. Includes code, tests, documentation, detection queries, resource entries, and workflow experiments. Company workflow experiments are labelled below.
+43 merged pull requests authored by ibondarenko1 outside personal repositories. Includes code, tests, documentation, detection queries, resource entries, and workflow experiments. Company workflow experiments are labelled below.
 
-[Source query](https://github.com/search?q=is%3Apr+author%3Aibondarenko1+is%3Amerged+-user%3Aibondarenko1+is%3Apublic&type=pullrequests). Verified 2026-12-23.
+[Source query](https://github.com/search?q=is%3Apr+author%3Aibondarenko1+is%3Amerged+-user%3Aibondarenko1+is%3Apublic&type=pullrequests). Verified 2026-12-24.
 
 | Pull request | Contribution | Merged |
 | --- | --- | --- |
+| [grpc/grpc-java#13261](https://github.com/grpc/grpc-java/pull/13261) | xds: Treat the end of a HeaderMatcher range\_match as exclusive | 2026-12-24 |
+| [opencart/opencart#15948](https://github.com/opencart/opencart/pull/15948) | \[4.1.x.x\] Add a Content Security Policy with nonces to the storefront | 2026-12-24 |
+| [opencart/opencart#15947](https://github.com/opencart/opencart/pull/15947) | \[4.2.x.x\] Add a Content Security Policy with nonces to the storefront | 2026-12-24 |
+| [c-ares/c-ares#1571](https://github.com/c-ares/c-ares/pull/1571) | build: enable CET and arm64 branch protection on Linux | 2026-12-24 |
+| [c-ares/c-ares#1569](https://github.com/c-ares/c-ares/pull/1569) | ares\_addrinfo2hostent: build the hostent lists with ares\_array | 2026-12-24 |
+| [c-ares/c-ares#1568](https://github.com/c-ares/c-ares/pull/1568) | build: zero uninitialized local variables on Linux | 2026-12-23 |
 | [docker/buildx#4265](https://github.com/docker/buildx/pull/4265) | bake: apply push and load after resolving output overrides | 2026-12-22 |
 | [google/bumble#1044](https://github.com/google/bumble/pull/1044) | fix(a2dp): preserve unsupported standard codec data | 2026-12-10 |
 | [triton-inference-server/server#8788](https://github.com/triton-inference-server/server/pull/8788) | fix(openai-frontend): use hmac.compare\_digest for restriction header value | 2026-12-09 |
@@ -116,12 +122,12 @@ Counts refresh daily from public sources. CVEs require a published record and re
 
 | Source | Last successful check (UTC) | Latest attempt |
 | --- | --- | --- |
-| Public merged pull requests | 2026-12-23T13:59:23Z | Successful |
-| CISA ICS advisories | 2026-12-23T13:59:23Z | Successful |
-| CVE List credits and publication state | 2026-12-23T13:59:23Z | Successful |
-| Repository advisories and OPC Foundation | 2026-12-23T13:59:23Z | Successful |
-| Global GitHub advisories | 2026-12-23T13:59:23Z | Successful |
-| Teltonika Security Centre | 2026-12-23T13:59:23Z | Successful |
+| Public merged pull requests | 2026-12-24T14:02:42Z | Successful |
+| CISA ICS advisories | 2026-12-24T14:02:42Z | Successful |
+| CVE List credits and publication state | 2026-12-24T14:02:42Z | Successful |
+| Repository advisories and OPC Foundation | 2026-12-24T14:02:42Z | Successful |
+| Global GitHub advisories | 2026-12-24T14:02:42Z | Successful |
+| Teltonika Security Centre | 2026-12-24T14:02:42Z | Successful |
 
 [Workflow runs](https://github.com/ibondarenko1/ibondarenko1/actions/workflows/update-readme.yml) · [Source registry](data/profile_badges.json). Source failures retain the last verified data and make the workflow fail visibly.
 
