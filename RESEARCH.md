@@ -64,12 +64,15 @@ Researcher credit in 3 published CISA ICS advisories.
 <!-- PR_LIST:START -->
 ## Merged pull requests
 
-43 merged pull requests authored by ibondarenko1 outside personal repositories. Includes code, tests, documentation, detection queries, resource entries, and workflow experiments. Company workflow experiments are labelled below.
+46 merged pull requests authored by ibondarenko1 outside personal repositories. Includes code, tests, documentation, detection queries, resource entries, and workflow experiments. Company workflow experiments are labelled below.
 
-[Source query](https://github.com/search?q=is%3Apr+author%3Aibondarenko1+is%3Amerged+-user%3Aibondarenko1+is%3Apublic&type=pullrequests). Verified 2026-12-24.
+[Source query](https://github.com/search?q=is%3Apr+author%3Aibondarenko1+is%3Amerged+-user%3Aibondarenko1+is%3Apublic&type=pullrequests). Verified 2026-12-25.
 
 | Pull request | Contribution | Merged |
 | --- | --- | --- |
+| [c-ares/c-ares#1588](https://github.com/c-ares/c-ares/pull/1588) | ares\_process: end every query in ares\_finish\_query() | 2026-12-25 |
+| [c-ares/c-ares#1584](https://github.com/c-ares/c-ares/pull/1584) | ares\_mem: tell the compiler the size of allocations | 2026-12-25 |
+| [c-ares/c-ares#1585](https://github.com/c-ares/c-ares/pull/1585) | build: use \_FORTIFY\_SOURCE in optimized builds on Linux | 2026-12-25 |
 | [grpc/grpc-java#13261](https://github.com/grpc/grpc-java/pull/13261) | xds: Treat the end of a HeaderMatcher range\_match as exclusive | 2026-12-24 |
 | [opencart/opencart#15948](https://github.com/opencart/opencart/pull/15948) | \[4.1.x.x\] Add a Content Security Policy with nonces to the storefront | 2026-12-24 |
 | [opencart/opencart#15947](https://github.com/opencart/opencart/pull/15947) | \[4.2.x.x\] Add a Content Security Policy with nonces to the storefront | 2026-12-24 |
@@ -122,12 +125,12 @@ Counts refresh daily from public sources. CVEs require a published record and re
 
 | Source | Last successful check (UTC) | Latest attempt |
 | --- | --- | --- |
-| Public merged pull requests | 2026-12-24T14:02:42Z | Successful |
-| CISA ICS advisories | 2026-12-24T14:02:42Z | Successful |
-| CVE List credits and publication state | 2026-12-24T14:02:42Z | Successful |
-| Repository advisories and OPC Foundation | 2026-12-24T14:02:42Z | Successful |
-| Global GitHub advisories | 2026-12-24T14:02:42Z | Successful |
-| Teltonika Security Centre | 2026-12-24T14:02:42Z | Successful |
+| Public merged pull requests | 2026-12-25T13:59:23Z | Successful |
+| CISA ICS advisories | 2026-12-25T13:59:23Z | Successful |
+| CVE List credits and publication state | 2026-12-25T13:59:23Z | Successful |
+| Repository advisories and OPC Foundation | 2026-12-25T13:59:23Z | Successful |
+| Global GitHub advisories | 2026-12-25T13:59:23Z | Successful |
+| Teltonika Security Centre | 2026-12-25T13:59:23Z | Successful |
 
 [Workflow runs](https://github.com/ibondarenko1/ibondarenko1/actions/workflows/update-readme.yml) · [Source registry](data/profile_badges.json). Source failures retain the last verified data and make the workflow fail visibly.
 
