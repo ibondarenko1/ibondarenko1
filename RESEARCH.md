@@ -64,12 +64,15 @@ Researcher credit in 3 published CISA ICS advisories.
 <!-- PR_LIST:START -->
 ## Merged pull requests
 
-46 merged pull requests authored by ibondarenko1 outside personal repositories. Includes code, tests, documentation, detection queries, resource entries, and workflow experiments. Company workflow experiments are labelled below.
+49 merged pull requests authored by ibondarenko1 outside personal repositories. Includes code, tests, documentation, detection queries, resource entries, and workflow experiments. Company workflow experiments are labelled below.
 
-[Source query](https://github.com/search?q=is%3Apr+author%3Aibondarenko1+is%3Amerged+-user%3Aibondarenko1+is%3Apublic&type=pullrequests). Verified 2026-12-25.
+[Source query](https://github.com/search?q=is%3Apr+author%3Aibondarenko1+is%3Amerged+-user%3Aibondarenko1+is%3Apublic&type=pullrequests). Verified 2026-12-26.
 
 | Pull request | Contribution | Merged |
 | --- | --- | --- |
+| [apache/wicket#2239](https://github.com/apache/wicket/pull/2239) | Save cookies as HttpOnly by default with CookieUtils | 2026-12-25 |
+| [apache/wicket#2263](https://github.com/apache/wicket/pull/2263) | Protect the session cookie and the development server of the quickstart | 2026-12-25 |
+| [c-ares/c-ares#1590](https://github.com/c-ares/c-ares/pull/1590) | build: link the shared library with full RELRO on Linux | 2026-12-25 |
 | [c-ares/c-ares#1588](https://github.com/c-ares/c-ares/pull/1588) | ares\_process: end every query in ares\_finish\_query() | 2026-12-25 |
 | [c-ares/c-ares#1584](https://github.com/c-ares/c-ares/pull/1584) | ares\_mem: tell the compiler the size of allocations | 2026-12-25 |
 | [c-ares/c-ares#1585](https://github.com/c-ares/c-ares/pull/1585) | build: use \_FORTIFY\_SOURCE in optimized builds on Linux | 2026-12-25 |
@@ -125,12 +128,12 @@ Counts refresh daily from public sources. CVEs require a published record and re
 
 | Source | Last successful check (UTC) | Latest attempt |
 | --- | --- | --- |
-| Public merged pull requests | 2026-12-25T13:59:23Z | Successful |
-| CISA ICS advisories | 2026-12-25T13:59:23Z | Successful |
-| CVE List credits and publication state | 2026-12-25T13:59:23Z | Successful |
-| Repository advisories and OPC Foundation | 2026-12-25T13:59:23Z | Successful |
-| Global GitHub advisories | 2026-12-25T13:59:23Z | Successful |
-| Teltonika Security Centre | 2026-12-25T13:59:23Z | Successful |
+| Public merged pull requests | 2026-12-26T13:23:46Z | Successful |
+| CISA ICS advisories | 2026-12-26T13:23:46Z | Successful |
+| CVE List credits and publication state | 2026-12-26T13:23:46Z | Successful |
+| Repository advisories and OPC Foundation | 2026-12-26T13:23:46Z | Successful |
+| Global GitHub advisories | 2026-12-26T13:23:46Z | Successful |
+| Teltonika Security Centre | 2026-12-26T13:23:46Z | Successful |
 
 [Workflow runs](https://github.com/ibondarenko1/ibondarenko1/actions/workflows/update-readme.yml) · [Source registry](data/profile_badges.json). Source failures retain the last verified data and make the workflow fail visibly.
 
